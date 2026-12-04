@@ -7,11 +7,7 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react()],
-<<<<<<< HEAD
     base: command === "build" ? "/static/frontend/" : "/",
-=======
-    base: "/",
->>>>>>> refact/update-structure
     server: {
       host: "0.0.0.0",
       port: Number(process.env.PORT || env.DEV_PORT || 5173),

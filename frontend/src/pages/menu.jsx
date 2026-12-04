@@ -8,10 +8,7 @@ import { PortalBrand, TimetableArt } from "../features/portal/PortalArt.jsx";
 
 const sections = [
   { key: "overview", title: "Обзор", icon: House, to: "/menu/" },
-<<<<<<< HEAD
   { title: "Загрузка данных", icon: FileUp, to: "/data-import/" },
-=======
->>>>>>> refact/update-structure
   { key: "directories", title: "Справочники", icon: BookOpen, to: "/menu/?section=directories",
     description: "Вуз, корпуса, аудитории, пары и учебные модули пермского кампуса НИУ ВШЭ." },
   { key: "generate", title: "Генерация расписания", icon: CalendarDays, to: "/menu/?section=generate",

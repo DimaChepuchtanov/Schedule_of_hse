@@ -19,15 +19,10 @@ htmlcov
 coverage.xml
 *.log
 db.sqlite3*
-**/staticfiles
+staticfiles
 media
 project_settings_fixes.patch
 **/node_modules
 **/dist
 **/build
 **/*.egg-info
-<<<<<<< HEAD
-=======
-
-
->>>>>>> refact/update-structure

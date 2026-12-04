@@ -31,10 +31,3 @@ db.sqlite3-journal
 *.egg-info/
 /build/
 /dist/
-<<<<<<< HEAD
-=======
-
-
-/backend/staticfiles/
-/media/
->>>>>>> refact/update-structure
