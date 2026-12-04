@@ -1,0 +1,45 @@
+services:
+  web:
+    build:
+      context: ../..
+      dockerfile: orchestration/backend/Dockerfile
+      target: backend
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    env_file:
+    - ../../.env
+    environment:
+      DJANGO_SETTINGS_MODULE: project_manage.settings.dev
+      PG_HOST: db
+      PG_PORT: '5432'
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      DJANGO_MEDIA_ROOT: /app/media
+    volumes:
+    - ../../backend:/app/backend
+    - media_data:/app/media
+    command:
+    - /bin/sh
+    - -c
+    - python manage.py migrate --noinput && python manage.py collectstatic --noinput
+      && exec gunicorn project_manage.wsgi:application --bind 0.0.0.0:8000 --worker-class
+      gthread --workers 1 --threads 4 --access-logfile - --error-logfile - --reload
+      --reload-engine poll
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/me/",
+        timeout=3).read()
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 60s

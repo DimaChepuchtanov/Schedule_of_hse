@@ -1,0 +1,24 @@
+services:
+  redis-broker:
+    image: redis:8.4.8-alpine
+    profiles:
+    - generation
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    command:
+    - redis-server
+    - /usr/local/etc/redis/redis.conf
+    - --requirepass
+    - ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    volumes:
+    - ../redis/broker.conf:/usr/local/etc/redis/redis.conf:ro
+    - broker_data:/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli --raw ping | grep -qx PONG
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s

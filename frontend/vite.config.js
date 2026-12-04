@@ -7,7 +7,7 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react()],
-    base: command === "build" ? "/static/frontend/" : "/",
+    base: "/",
     server: {
       host: "0.0.0.0",
       port: Number(process.env.PORT || env.DEV_PORT || 5173),

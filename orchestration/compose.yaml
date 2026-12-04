@@ -1,0 +1,13 @@
+name: schedule-hse-dev
+
+include:
+- ./backend/compose.yaml
+- ./frontend/compose.yaml
+- ./postgres/compose.yaml
+- ./dbinit/compose.yaml
+- ./redis/compose.yaml
+- ./broker/compose.yaml
+volumes:
+  postgres_data: {}
+  media_data: {}
+  broker_data: {}
