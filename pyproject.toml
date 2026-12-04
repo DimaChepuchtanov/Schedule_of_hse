@@ -26,29 +26,19 @@ dependencies = [
 [dependency-groups]
 lint = ["ruff==0.17.4"]
 
-<<<<<<< HEAD
-[tool.setuptools.packages.find]
-where = ["."]
-exclude = ["frontend*", "scripts*"]
-=======
 [tool.setuptools]
 package-dir = {"" = "backend"}
 
 [tool.setuptools.packages.find]
 where = ["backend"]
 exclude = ["scripts*", "examples*"]
->>>>>>> refact/update-structure
 namespaces = false
 
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-<<<<<<< HEAD
-extend-exclude = ["staticfiles", "media"]
-=======
 src = ["backend"]
 extend-exclude = ["backend/staticfiles", "media"]
->>>>>>> refact/update-structure
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
@@ -60,7 +50,4 @@ indent-style = "space"
 [tool.ruff.lint.per-file-ignores]
 "project_manage/settings/dev.py" = ["F403"]
 "project_manage/settings/prod.py" = ["F403"]
-<<<<<<< HEAD
-=======
 
->>>>>>> refact/update-structure

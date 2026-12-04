@@ -26,8 +26,5 @@ project_settings_fixes.patch
 **/dist
 **/build
 **/*.egg-info
-<<<<<<< HEAD
-=======
 
 
->>>>>>> refact/update-structure
