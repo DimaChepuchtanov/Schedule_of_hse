@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import Any, Final
 
@@ -27,3 +28,6 @@ BACKEND_DIR = Path(__file__).resolve().parents[3]
 STATIC_URL = "/static/"
 STATIC_ROOT = BACKEND_DIR / "staticfiles"
 STATICFILES_DIRS = []
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT") or BACKEND_DIR.parent / "media")

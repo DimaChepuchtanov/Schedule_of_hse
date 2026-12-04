@@ -4,7 +4,14 @@ from .cache import CACHES
 from .database import DATABASES
 from .middleware import MIDDLEWARE
 from .rest import REST_FRAMEWORK
-from .site import STATIC_ROOT, STATIC_URL, STATICFILES_DIRS, TEMPLATES
+from .site import (
+    MEDIA_ROOT,
+    MEDIA_URL,
+    STATIC_ROOT,
+    STATIC_URL,
+    STATICFILES_DIRS,
+    TEMPLATES,
+)
 from .swagger import SPECTACULAR_SETTINGS
 
 __all__ = [
@@ -20,4 +27,6 @@ __all__ = [
     "SPECTACULAR_SETTINGS",
     "REST_FRAMEWORK",
     "CACHES",
+    "MEDIA_ROOT",
+    "MEDIA_URL",
 ]

@@ -1,5 +1,5 @@
-from .base import *
-from .components import *
+from .base import *  # noqa: F403
+from .components import *  # noqa: F403
 from .config import Config
 
 DEBUG = False

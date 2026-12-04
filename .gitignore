@@ -31,3 +31,7 @@ db.sqlite3-journal
 *.egg-info/
 /build/
 /dist/
+
+
+/backend/staticfiles/
+/media/

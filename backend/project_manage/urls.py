@@ -7,8 +7,8 @@ from drf_spectacular.views import (
 
 from identity.urls import urlpatterns as identity_urls
 from identity.views import ReactAuthPageView
-from sources.urls import urlpatterns as reference_data_urls
 from resources.urls import urlpatterns as schedule_data_urls
+from sources.urls import urlpatterns as reference_data_urls
 
 default_urls = [
     path(

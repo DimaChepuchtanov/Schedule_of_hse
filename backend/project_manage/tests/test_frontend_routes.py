@@ -1,7 +1,6 @@
+from backend.identity.views import CurrentUserView
 from django.test import SimpleTestCase, override_settings
 from django.urls import resolve
-
-from backend.identity.views import CurrentUserView
 
 
 @override_settings(
