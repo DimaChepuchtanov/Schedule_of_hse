@@ -1,0 +1,20 @@
+services:
+  db-init:
+    image: postgres:16-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: '5432'
+      PGUSER: ${PG_USER:-schedule_hse}
+      PGPASSWORD: ${PG_PASSWORD:?Set PG_PASSWORD in .env}
+      PGDATABASE: ${PG_DATABASE:-schedule_hse}
+    volumes:
+    - ../postgres/create_schemas.sql:/scripts/create_schemas.sql:ro
+    command:
+    - psql
+    - -v
+    - ON_ERROR_STOP=1
+    - -f
+    - /scripts/create_schemas.sql
