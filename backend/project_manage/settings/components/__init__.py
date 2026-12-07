@@ -13,6 +13,7 @@ from .site import (
     TEMPLATES,
 )
 from .swagger import SPECTACULAR_SETTINGS
+from .celery import CELERY
 
 __all__ = [
     "INSTALLED_APPS",
@@ -29,4 +30,5 @@ __all__ = [
     "CACHES",
     "MEDIA_ROOT",
     "MEDIA_URL",
+    "CELERY",
 ]
