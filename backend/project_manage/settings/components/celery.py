@@ -5,13 +5,14 @@ from celery import Celery
 from project_manage.settings.config import Config
 
 
-CELERY = Celery("generate_schedule")
-CELERY.config_from_object(Config, namespace="CELERY")
-CELERY.autodiscover_tasks("generation")
-
 _password = quote(Config.REDIS_PASSWORD, safe="")
 _auth = f":{_password}@" if _password else ""
 _broker = f"redis://{_auth}redis-broker:6379"
+
+
+CELERY = Celery("generate_schedule")
+CELERY.config_from_object("django.conf:settings", namespace="CELERY")
+CELERY.autodiscover_tasks(["generation"])
 
 CELERY_BROKER_URL = Config.CELERY_BROKER_URL or f"{_broker}/0"
 CELERY_RESULT_BACKEND = Config.CELERY_RESULT_BACKEND or f"{_broker}/1"
