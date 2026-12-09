@@ -1,23 +1,47 @@
-from __future__ import annotations
-
-from typing import Any
+from hashlib import sha256
 
 from celery import shared_task
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
+from django.db import transaction
+from django.db.models import Max
 
-from generation.repository.get import get_building, get_university
-from schedules.models import Schedule
+from schedules.models.schedule import KindChoice, Schedule
+from sources.models import AcademicModule
 
 
 @shared_task
-def test_generate_base_schedule() -> str:
-    sources: dict[str, Any] = {
-        "unvirsity": get_university(),
-        "building": get_building()
-    }
+def test_generate_base_schedule(source_name: str = "base-template.xlsx") -> str:
+    with default_storage.open(source_name, "rb") as source:
+        xlsx_bytes = source.read()
 
-    # Получение данных из файла, который загрузили
-    
-    # Отправление данных в OR-tools
+    schedule = Schedule(
+        kind=KindChoice.BASE,
+        week_start=None,
+        checksum=sha256(xlsx_bytes).hexdigest(),
+        is_published=True
+    )
 
-    # Отправление данных в ИИ
-    
+    try:
+        with transaction.atomic():
+            module = AcademicModule.objects.select_for_update().get(
+                number=1,
+                academic_year=2025,
+            )
+            versions = Schedule.objects.filter(module=module, kind=KindChoice.BASE)
+            last_revision = versions.aggregate(last=Max("revision"))["last"]
+            
+            schedule.module = module
+            schedule.revision = (last_revision or 0) + 1
+            schedule.xlsx_file.save(
+                "base-schedule.xlsx",
+                ContentFile(xlsx_bytes),
+                save=False,
+            )
+            schedule.save(force_insert=True)
+    except Exception:
+        if schedule.xlsx_file:
+            schedule.xlsx_file.delete(save=False)
+        raise
+
+    return str(schedule.pk)

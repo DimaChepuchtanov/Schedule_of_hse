@@ -1,7 +1,6 @@
-
 from __future__ import annotations
 
-from typing import override
+from typing import override, TypeVar
 
 from django.db.models import QuerySet, ForeignKey, PositiveSmallIntegerField, Model, BigAutoField, PROTECT, DateField, UniqueConstraint, CheckConstraint, Q, F, Manager
 
@@ -20,23 +19,19 @@ class AcademicQuerySet(QuerySet['AcademicModule']):
 
 class AcademicManager(Manager['AcademicModule']):
     @override
-    def get_queryset(self):
+    def get_queryset(self) -> AcademicQuerySet:
         return AcademicQuerySet(
             model=self.model,
-            using=self._db,
-            hints=self._hints,
+            using=self._db
         )
 
-    def get_date_of_module(self, number: int, academic_year: int) -> Any:
+    def get_date_of_module(self, number: int, academic_year: int) -> AcademicModule | None:
         return (
             self.get_queryset().
             get_date_of_module(
                 number=number,
                 academic_year=academic_year
-            ).values(
-                "starts_on",
-                "ends_on"
-            )
+            ).first()
         )
 
 class AcademicModule(Model):
@@ -70,7 +65,7 @@ class AcademicModule(Model):
     starts_on = DateField(verbose_name="Дата начала")
     ends_on = DateField(verbose_name="Дата окончания")
 
-    objects = AcademicManager()
+    objects: AcademicManager = AcademicManager()
 
     def __str__(self) -> str:
         return f"{self.number} модуль, {self.academic_year}/{self.academic_year + 1}"
