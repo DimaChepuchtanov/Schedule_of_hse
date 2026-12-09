@@ -21,6 +21,7 @@ dependencies = [
     "whitenoise",
     "redis==8.1.0",
     "openpyxl",
+    "celery[redis]==5.7.0",
 ]
 
 [dependency-groups]

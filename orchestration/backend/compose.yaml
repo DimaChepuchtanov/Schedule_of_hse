@@ -1,11 +1,16 @@
 services:
   web:
+    image: "${COMPOSE_PROJECT_NAME}-backend:dev"
+    pull_policy: build
+
     build:
       context: ../..
       dockerfile: orchestration/backend/Dockerfile
       target: backend
+
     init: true
     restart: unless-stopped
+
     depends_on:
       db:
         condition: service_healthy
@@ -13,32 +18,46 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+
     env_file:
-    - ../../.env
+      - ../../.env
+
     environment:
       DJANGO_SETTINGS_MODULE: project_manage.settings.dev
       PG_HOST: db
-      PG_PORT: '5432'
+      PG_PORT: "5432"
       REDIS_HOST: redis
-      REDIS_PORT: '6379'
+      REDIS_PORT: "6379"
       DJANGO_MEDIA_ROOT: /app/media
+
     volumes:
-    - ../../backend:/app/backend
-    - media_data:/app/media
+      - ../../backend:/app/backend
+      - media_data:/app/media
+
     command:
-    - /bin/sh
-    - -c
-    - python manage.py migrate --noinput && python manage.py collectstatic --noinput
-      && exec gunicorn project_manage.wsgi:application --bind 0.0.0.0:8000 --worker-class
-      gthread --workers 1 --threads 4 --access-logfile - --error-logfile - --reload
-      --reload-engine poll
+      - /bin/sh
+      - -c
+      - >-
+        python manage.py migrate --noinput &&
+        python manage.py collectstatic --noinput &&
+        exec gunicorn project_manage.wsgi:application
+        --bind 0.0.0.0:8000
+        --worker-class gthread
+        --workers 1
+        --threads 4
+        --access-logfile -
+        --error-logfile -
+        --reload
+        --reload-engine poll
+
     healthcheck:
       test:
-      - CMD
-      - python
-      - -c
-      - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/me/",
-        timeout=3).read()
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen("http://127.0.0.1:8000/api/me/", timeout=3).read()
       interval: 5s
       timeout: 5s
       retries: 10

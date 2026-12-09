@@ -1,0 +1,39 @@
+services:
+  worker:
+    image: "${COMPOSE_PROJECT_NAME}-backend:dev"
+    pull_policy: never
+    profiles: [generation]
+    init: true
+    restart: unless-stopped
+
+    depends_on:
+      web:
+        condition: service_healthy
+      redis-broker:
+        condition: service_healthy
+
+    env_file:
+      - ../../.env
+
+    environment:
+      DJANGO_SETTINGS_MODULE: project_manage.settings.dev
+      PG_HOST: db
+      PG_PORT: "5432"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      DJANGO_MEDIA_ROOT: /app/media
+
+    volumes:
+      - ../../backend:/app/backend:ro
+      - media_data:/app/media
+
+    command:
+      - python
+      - -m
+      - celery
+      - -A
+      - project_manage.settings.components.celery:CELERY
+      - worker
+      - --loglevel=INFO
+      - --concurrency=1
+      - --prefetch-multiplier=1
