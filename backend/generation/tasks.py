@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from project_manage.settings.components import CELERY
+from celery import shared_task
 
 
-@CELERY.task
-def generate_scedules(*args: Any, **kwargs: Any):
-    pass
+@shared_task
+def ping_generation() -> str:
+    return "pong"

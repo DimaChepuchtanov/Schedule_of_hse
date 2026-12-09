@@ -13,7 +13,13 @@ from .site import (
     TEMPLATES,
 )
 from .swagger import SPECTACULAR_SETTINGS
-from .celery import CELERY
+from .celery import (
+    CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP,
+    CELERY_BROKER_URL,
+    CELERY_RESULT_BACKEND,
+    CELERY_RESULT_EXPIRES,
+    CELERY,
+)
 
 __all__ = [
     "INSTALLED_APPS",
@@ -30,5 +36,9 @@ __all__ = [
     "CACHES",
     "MEDIA_ROOT",
     "MEDIA_URL",
+    "CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP",
+    "CELERY_BROKER_URL",
+    "CELERY_RESULT_BACKEND",
+    "CELERY_RESULT_EXPIRES",
     "CELERY",
 ]
