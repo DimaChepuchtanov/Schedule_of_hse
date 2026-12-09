@@ -1,30 +1,63 @@
-from django.db import models
+
+from __future__ import annotations
+
+from typing import override
+
+from django.db.models import QuerySet, ForeignKey, PositiveSmallIntegerField, Model, BigAutoField, PROTECT, DateField, UniqueConstraint, CheckConstraint, Q, F, Manager
 
 from project_manage.settings.components.database import (
     DataBaseSchems,
     get_database_table_name,
 )
 
+class AcademicQuerySet(QuerySet['AcademicModule']): 
+    def get_date_of_module(self, number: int, academic_year: int) -> AcademicQuerySet:
+        return self.filter(
+            academic_year=academic_year,
+            number=number
+        )
 
-class AcademicModule(models.Model):
-    id = models.BigAutoField(
+
+class AcademicManager(Manager['AcademicModule']):
+    @override
+    def get_queryset(self):
+        return AcademicQuerySet(
+            model=self.model,
+            using=self._db,
+            hints=self._hints,
+        )
+
+    def get_date_of_module(self, number: int, academic_year: int) -> Any:
+        return (
+            self.get_queryset().
+            get_date_of_module(
+                number=number,
+                academic_year=academic_year
+            ).values(
+                "starts_on",
+                "ends_on"
+            )
+        )
+
+class AcademicModule(Model):
+    id = BigAutoField(
         primary_key=True,
         verbose_name="Идентификатор модуля",
     )
 
-    university = models.ForeignKey(
+    university = ForeignKey(
         "sources.University",
-        on_delete=models.PROTECT,
+        on_delete=PROTECT,
         related_name="academic_modules",
         verbose_name="Вуз",
     )
 
-    academic_year = models.PositiveSmallIntegerField(
+    academic_year = PositiveSmallIntegerField(
         verbose_name="Год начала учебного года",
         help_text="2026 означает учебный год 2026/2027.",
     )
 
-    number = models.PositiveSmallIntegerField(
+    number = PositiveSmallIntegerField(
         verbose_name="Номер модуля",
         choices=[
             (1, "Первый модуль"),
@@ -34,8 +67,10 @@ class AcademicModule(models.Model):
         ],
     )
 
-    starts_on = models.DateField(verbose_name="Дата начала")
-    ends_on = models.DateField(verbose_name="Дата окончания")
+    starts_on = DateField(verbose_name="Дата начала")
+    ends_on = DateField(verbose_name="Дата окончания")
+
+    objects = AcademicManager()
 
     def __str__(self) -> str:
         return f"{self.number} модуль, {self.academic_year}/{self.academic_year + 1}"
@@ -51,20 +86,20 @@ class AcademicModule(models.Model):
         ordering = ["-academic_year", "number"]
 
         constraints = [
-            models.UniqueConstraint(
+            UniqueConstraint(
                 fields=["university", "academic_year", "number"],
                 name="academic_module_unique_period",
             ),
-            models.CheckConstraint(
-                condition=models.Q(academic_year__gt=0),
+            CheckConstraint(
+                condition=Q(academic_year__gt=0),
                 name="academic_module_positive_year",
             ),
-            models.CheckConstraint(
-                condition=models.Q(number__gte=1, number__lte=4),
+            CheckConstraint(
+                condition=Q(number__gte=1, number__lte=4),
                 name="academic_module_number_range",
             ),
-            models.CheckConstraint(
-                condition=models.Q(ends_on__gte=models.F("starts_on")),
+            CheckConstraint(
+                condition=Q(ends_on__gte=F("starts_on")),
                 name="academic_module_valid_dates",
             ),
         ]
