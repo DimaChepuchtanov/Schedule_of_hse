@@ -1,6 +1,13 @@
 from .apps import INSTALLED_APPS
 from .auth import AUTH_PASSWORD_VALIDATORS, AUTH_USER_MODEL
 from .cache import CACHES
+from .celery import (
+    CELERY,
+    CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP,
+    CELERY_BROKER_URL,
+    CELERY_RESULT_BACKEND,
+    CELERY_RESULT_EXPIRES,
+)
 from .database import DATABASES
 from .middleware import MIDDLEWARE
 from .rest import REST_FRAMEWORK
@@ -13,13 +20,6 @@ from .site import (
     TEMPLATES,
 )
 from .swagger import SPECTACULAR_SETTINGS
-from .celery import (
-    CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP,
-    CELERY_BROKER_URL,
-    CELERY_RESULT_BACKEND,
-    CELERY_RESULT_EXPIRES,
-    CELERY,
-)
 
 __all__ = [
     "INSTALLED_APPS",

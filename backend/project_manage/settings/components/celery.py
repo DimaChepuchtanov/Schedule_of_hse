@@ -4,7 +4,6 @@ from celery import Celery
 
 from project_manage.settings.config import Config
 
-
 _password = quote(Config.REDIS_PASSWORD, safe="")
 _auth = f":{_password}@" if _password else ""
 _broker = f"redis://{_auth}redis-broker:6379"
@@ -20,4 +19,10 @@ CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_RESULT_EXPIRES = 3600
 
 
-__all__ = ["CELERY", "CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP", "CELERY_BROKER_URL", "CELERY_RESULT_BACKEND", "CELERY_RESULT_EXPIRES"]
+__all__ = [
+    "CELERY",
+    "CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP",
+    "CELERY_BROKER_URL",
+    "CELERY_RESULT_BACKEND",
+    "CELERY_RESULT_EXPIRES",
+]
