@@ -1,0 +1,71 @@
+.schedule-editor { padding-top: 1.5rem; padding-bottom: 2rem; }
+.se-header,
+.se-lesson__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.se-header { margin-bottom: 1rem; }
+.se-header a { color: var(--sp-green); }
+.se-actions a { text-decoration: none; }
+.se-actions, .se-filters, .se-move { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.se-filters { margin: 1rem 0; }
+.se-notice, .se-error {
+  padding: .85rem 1rem;
+  margin: .75rem 0;
+  border-radius: .65rem;
+  border: 1px solid var(--sp-line);
+  background: var(--sp-paper);
+}
+.se-error { color: #81372b; background: #fcf1ee; }
+.se-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.se-workspace--with-lesson { grid-template-columns: minmax(0, 1fr) minmax(250px, 20rem); }
+.se-lesson {
+  align-self: start;
+  padding: 1rem;
+  border: 1px solid var(--sp-line);
+  border-radius: .75rem;
+  background: var(--sp-paper);
+  overflow-wrap: anywhere;
+}
+.se-lesson__raw, .se-comments p { white-space: pre-wrap; }
+.se-move { margin: 1rem 0; }
+.se-comments { padding: 0; list-style: none; }
+.se-comments li { padding: .65rem 0; border-top: 1px solid var(--sp-line); }
+.se-comments time { display: block; color: var(--sp-muted); font-size: .85rem; }
+.se-comment-form { display: grid; gap: .5rem; }
+.se-comment-form textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--sp-line);
+  border-radius: .5rem;
+  padding: .5rem;
+  font: inherit;
+}
+.schedule-editor .sp-lesson--commented,
+.schedule-editor .sp-lesson--commented:hover {
+  background: #fff0db;
+  border-color: #eab980;
+  border-left-color: #b76013;
+}
+.schedule-editor .sp-lesson--overlap,
+.schedule-editor .sp-lesson--overlap:hover {
+  background: #fde5e3;
+  border-color: #e8a6a0;
+  border-left-color: #b93329;
+}
+.se-lesson-statuses { display: flex; flex-wrap: wrap; gap: .25rem; }
+.se-comment-mark, .se-overlap-mark {
+  padding: .125rem .35rem;
+  border-radius: .25rem;
+  font-size: .65rem;
+  font-weight: 700;
+}
+.se-comment-mark { color: #783700; background: #ffdcad; }
+.se-overlap-mark { color: #85251d; background: #fac8c4; }
+.schedule-editor .sp-lesson[draggable="true"] { cursor: grab; }
+@media (max-width: 900px) {
+  .se-workspace--with-lesson { grid-template-columns: minmax(0, 1fr); }
+}

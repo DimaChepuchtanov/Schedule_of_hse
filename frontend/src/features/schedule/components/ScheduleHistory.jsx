@@ -30,7 +30,7 @@ function moduleLabel({ module_number: number, academic_year: year }) {
   return `Модуль ${number} · ${year}/${year + 1}`;
 }
 
-export default function ScheduleHistory({ compact = false }) {
+export default function ScheduleHistory({ compact = false, canEdit = false }) {
   const [kind, setKind] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
@@ -111,6 +111,7 @@ export default function ScheduleHistory({ compact = false }) {
                 <th scope="col">Версия</th>
                 <th scope="col">Статус</th>
                 <th scope="col">Создано</th>
+                <th scope="col">Действие</th>
               </tr>
             </thead>
             <tbody>
@@ -129,6 +130,13 @@ export default function ScheduleHistory({ compact = false }) {
                     <time dateTime={version.created_at}>
                       {createdAtFormat.format(new Date(version.created_at))}
                     </time>
+                  </td>
+                  <td>
+                    <Link to={"/schedule-edit/" + version.uuid + "/"}>
+                      {canEdit && version.module_id && version.status !== "withdrawn"
+                        ? "Редактировать"
+                        : version.status === "draft" ? "Комментировать" : "Открыть"}
+                    </Link>
                   </td>
                 </tr>
               ))}

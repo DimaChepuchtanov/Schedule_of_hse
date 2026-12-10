@@ -3,7 +3,6 @@ from pathlib import Path
 
 from celery import shared_task
 from django.core.files.base import ContentFile
-from django.core.files.storage import default_storage
 from django.db import transaction
 from django.db.models import Max
 
@@ -19,7 +18,6 @@ def test_generate_base_schedule(source_name: str = "base-template.xlsx") -> str:
         kind=KindChoice.BASE,
         week_start=None,
         checksum=sha256(xlsx_bytes).hexdigest(),
-        is_published=True,
     )
 
     try:
@@ -45,4 +43,3 @@ def test_generate_base_schedule(source_name: str = "base-template.xlsx") -> str:
         raise
 
     return str(schedule.pk)
-
