@@ -1,4 +1,5 @@
 from hashlib import sha256
+from pathlib import Path
 
 from celery import shared_task
 from django.core.files.base import ContentFile
@@ -12,8 +13,7 @@ from sources.models import AcademicModule
 
 @shared_task
 def test_generate_base_schedule(source_name: str = "base-template.xlsx") -> str:
-    with default_storage.open(source_name, "rb") as source:
-        xlsx_bytes = source.read()
+    xlsx_bytes = Path("/app/schedule-input/schedule.xlsx").read_bytes()
 
     schedule = Schedule(
         kind=KindChoice.BASE,

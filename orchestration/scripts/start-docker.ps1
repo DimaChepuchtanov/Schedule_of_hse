@@ -2,10 +2,14 @@
 <#
 .SYNOPSIS
 Build and start Schedule HSE; verify PostgreSQL, schema initialization, migrations and HTTP.
+.PARAMETER StartOnly
+Build and start the generation profile with Compose readiness checks.
 .EXAMPLE
 .\orchestration\scripts\start-docker.ps1
 .EXAMPLE
 .\orchestration\scripts\start-docker.ps1 -ProjectName schedule-hse-cleancheck -Port 8001
+.EXAMPLE
+.\orchestration\scripts\start-docker.ps1 -StartOnly
 #>
 [CmdletBinding()]
 param(
@@ -15,7 +19,8 @@ param(
     [string]$ProjectName = '',
     [ValidateRange(0, 65535)][int]$Port = 0,
     [ValidateRange(10, 3600)][int]$TimeoutSeconds = 180,
-    [switch]$UseCache
+    [switch]$UseCache,
+    [switch]$StartOnly
 )
 
 Set-StrictMode -Version 2.0
@@ -25,6 +30,8 @@ if (Test-Path variable:PSNativeCommandUseErrorActionPreference) {
 }
 $script:ComposeArgs = @()
 $script:ContextReady = $false
+$script:HealthServices = @('db', 'redis', 'redis-broker', 'web', 'frontend')
+$script:InitServices = @('db-init')
 
 function Invoke-Docker {
     param([string[]]$Arguments, [switch]$Capture, [switch]$AllowFailure)
@@ -86,8 +93,6 @@ function Initialize-Project {
         throw 'Docker CLI was not found. Install Docker Desktop and check PATH.'
     }
     $script:DockerCommand = [string]$dockerApplication.Source
-    $null = Get-DockerText -Arguments @('version', '--format', '{{.Server.Version}}')
-    $null = Get-DockerText -Arguments @('compose', 'version')
 
     $script:RootPath = (Resolve-Path -LiteralPath $ProjectRoot).Path
     $composePath = $ComposeFile
@@ -105,9 +110,15 @@ function Initialize-Project {
         throw "Environment file not found: $envPath. Create it from the project's example."
     }
     $script:ComposeArgs = @('compose', '--project-directory', (Split-Path -Parent $composePath),
-        '--file', $composePath, '--env-file', $envPath)
+        '--file', $composePath, '--env-file', $envPath, '--profile', 'generation')
     if ($ProjectName) { $script:ComposeArgs += @('--project-name', $ProjectName) }
+    if ($StartOnly) {
+        $script:ContextReady = $true
+        return
+    }
 
+    $null = Get-DockerText -Arguments @('version', '--format', '{{.Server.Version}}')
+    $null = Get-DockerText -Arguments @('compose', 'version')
     # The resolved config includes passwords. Never print it or write it to disk.
     $json = Get-ComposeText -Arguments @('config', '--format', 'json')
     $script:Config = $json | ConvertFrom-Json
@@ -115,7 +126,11 @@ function Initialize-Project {
     if ($script:EffectiveProject -notmatch '^[a-z0-9][a-z0-9_-]*$') {
         throw 'Could not resolve a valid Compose project name.'
     }
-    foreach ($service in @('db', 'db-init', 'redis', 'web', 'frontend')) {
+    if ($script:Config.services.PSObject.Properties['media-init']) {
+        $script:InitServices += 'media-init'
+    }
+    $script:ExpectedServices = $script:HealthServices + $script:InitServices + @('worker')
+    foreach ($service in $script:ExpectedServices) {
         if (-not $script:Config.services.PSObject.Properties[$service]) {
             throw "Expected Compose service is missing: $service"
         }
@@ -134,7 +149,7 @@ function Show-Diagnostics {
     $null = Invoke-Docker -Arguments ($script:ComposeArgs + @('ps', '--all')) -AllowFailure
     Write-Host '--- Recent container logs ---'
     $null = Invoke-Docker -Arguments ($script:ComposeArgs +
-        @('logs', '--no-color', '--tail', '80', 'db', 'db-init', 'redis', 'web', 'frontend')) -AllowFailure
+        @('logs', '--no-color', '--tail', '80')) -AllowFailure
 }
 
 function Get-ServiceState {
@@ -148,18 +163,18 @@ function Get-ServiceState {
 
 function Test-ServiceStates {
     $ready = $true
-    foreach ($service in @('db', 'db-init', 'redis', 'web', 'frontend')) {
+    foreach ($service in $script:ExpectedServices) {
         $state = Get-ServiceState -Service $service
         if ($null -eq $state) { $ready = $false; continue }
-        if ($service -eq 'db-init' -and $state.Status -eq 'exited' -and $state.ExitCode -eq 0) {
+        if ($service -in $script:InitServices -and $state.Status -eq 'exited' -and $state.ExitCode -eq 0) {
             continue
         }
         if ($state.Status -in @('exited', 'dead', 'restarting', 'removing')) {
             throw "Service '$service' is $($state.Status), exit code $($state.ExitCode)."
         }
-        if ($service -eq 'db-init') { $ready = $false; continue }
+        if ($service -in $script:InitServices) { $ready = $false; continue }
         if ($state.Status -ne 'running') { $ready = $false; continue }
-        if ($service -in @('db', 'redis', 'web', 'frontend')) {
+        if ($service -in $script:HealthServices) {
             if (-not $state.PSObject.Properties['Health']) {
                 throw "Service '$service' has no healthcheck. Check the Compose file."
             }
@@ -181,13 +196,24 @@ try {
     if ($Port -ne 0) { $env:APP_PORT = [string]$Port }
     Initialize-Project
 
-    Write-Host 'Pulling PostgreSQL and building the application...'
-    Invoke-Compose -Arguments @('pull', 'db', 'db-init', 'redis')
-    $buildArgs = @('build', '--pull')
-    if (-not $UseCache) { $buildArgs += '--no-cache' }
-    $buildArgs += @('web', 'frontend')
-    Invoke-Compose -Arguments $buildArgs
-    Invoke-Compose -Arguments @('up', '--detach', '--force-recreate', '--remove-orphans', '--no-build')
+    $upArgs = @('up', '--detach', '--wait', '--wait-timeout', [string]$TimeoutSeconds)
+    if ($StartOnly) {
+        $upArgs += '--build'
+    } else {
+        Write-Host 'Pulling service images and building the application...'
+        Invoke-Compose -Arguments @('pull', 'db', 'db-init', 'redis', 'redis-broker')
+        $buildArgs = @('build', '--pull')
+        if (-not $UseCache) { $buildArgs += '--no-cache' }
+        $buildArgs += @('web', 'frontend')
+        Invoke-Compose -Arguments $buildArgs
+        $upArgs += @('--force-recreate', '--remove-orphans', '--no-build')
+    }
+
+    Write-Host 'Starting the Compose project with the generation profile...'
+    Invoke-Compose -Arguments $upArgs
+    if ($StartOnly) {
+        exit 0
+    }
 
     $timer = [System.Diagnostics.Stopwatch]::StartNew()
     Write-Host "Waiting for containers (up to $TimeoutSeconds seconds)..."
@@ -195,7 +221,7 @@ try {
         if ($timer.Elapsed.TotalSeconds -ge $TimeoutSeconds) { throw 'Container readiness timed out.' }
         Start-Sleep -Seconds 2
     }
-    Write-Host '[OK] db, redis, web and frontend: healthy; db-init: exited 0.'
+    Write-Host "[OK] Services healthy ($($script:HealthServices -join ', ')). Worker running. Initialization complete ($($script:InitServices -join ', '))."
 
     $binding = (Get-ComposeText -Arguments @('port', 'frontend', '80')).Trim()
     if ($binding -notmatch ':(\d+)\s*$') { throw "Could not determine the web port: $binding" }
