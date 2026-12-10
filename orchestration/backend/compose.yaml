@@ -16,6 +16,8 @@ services:
         condition: service_healthy
       db-init:
         condition: service_completed_successfully
+      media-init:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
 

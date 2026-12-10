@@ -1,0 +1,18 @@
+services:
+  media-init:
+    image: "${COMPOSE_PROJECT_NAME}-backend:dev"
+    pull_policy: never
+    user: "0:0"
+
+    volumes:
+      - media_data:/app/media
+
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        mkdir -p /app/media/schedules
+        chown app:app /app/media
+        chmod u+rwx /app/media
+        chown -hR app:app /app/media/schedules
+        chmod -R u+rwX /app/media/schedules

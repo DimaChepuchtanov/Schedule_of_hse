@@ -5,6 +5,7 @@ include:
   - ./frontend/compose.yaml
   - ./postgres/compose.yaml
   - ./dbinit/compose.yaml
+  - ./mediainit/compose.yaml
   - ./redis/compose.yaml
   - ./broker/compose.yaml
   - ./worker/compose.yaml
