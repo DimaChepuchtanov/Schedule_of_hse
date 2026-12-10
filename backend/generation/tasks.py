@@ -19,7 +19,7 @@ def test_generate_base_schedule(source_name: str = "base-template.xlsx") -> str:
         kind=KindChoice.BASE,
         week_start=None,
         checksum=sha256(xlsx_bytes).hexdigest(),
-        is_published=True
+        is_published=True,
     )
 
     try:
@@ -30,7 +30,7 @@ def test_generate_base_schedule(source_name: str = "base-template.xlsx") -> str:
             )
             versions = Schedule.objects.filter(module=module, kind=KindChoice.BASE)
             last_revision = versions.aggregate(last=Max("revision"))["last"]
-            
+
             schedule.module = module
             schedule.revision = (last_revision or 0) + 1
             schedule.xlsx_file.save(
@@ -45,3 +45,4 @@ def test_generate_base_schedule(source_name: str = "base-template.xlsx") -> str:
         raise
 
     return str(schedule.pk)
+

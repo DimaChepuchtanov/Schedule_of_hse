@@ -2,37 +2,44 @@ from __future__ import annotations
 
 from typing import override, TypeVar
 
-from django.db.models import QuerySet, ForeignKey, PositiveSmallIntegerField, Model, BigAutoField, PROTECT, DateField, UniqueConstraint, CheckConstraint, Q, F, Manager
+from django.db.models import (
+    QuerySet,
+    ForeignKey,
+    PositiveSmallIntegerField,
+    Model,
+    BigAutoField,
+    PROTECT,
+    DateField,
+    UniqueConstraint,
+    CheckConstraint,
+    Q,
+    F,
+    Manager,
+)
 
 from project_manage.settings.components.database import (
     DataBaseSchems,
     get_database_table_name,
 )
 
-class AcademicQuerySet(QuerySet['AcademicModule']): 
+
+class AcademicQuerySet(QuerySet["AcademicModule"]):
     def get_date_of_module(self, number: int, academic_year: int) -> AcademicQuerySet:
-        return self.filter(
-            academic_year=academic_year,
-            number=number
-        )
+        return self.filter(academic_year=academic_year, number=number)
 
 
-class AcademicManager(Manager['AcademicModule']):
+class AcademicManager(Manager["AcademicModule"]):
     @override
     def get_queryset(self) -> AcademicQuerySet:
-        return AcademicQuerySet(
-            model=self.model,
-            using=self._db
-        )
+        return AcademicQuerySet(model=self.model, using=self._db)
 
     def get_date_of_module(self, number: int, academic_year: int) -> AcademicModule | None:
         return (
-            self.get_queryset().
-            get_date_of_module(
-                number=number,
-                academic_year=academic_year
-            ).first()
+            self.get_queryset()
+            .get_date_of_module(number=number, academic_year=academic_year)
+            .first()
         )
+
 
 class AcademicModule(Model):
     id = BigAutoField(
