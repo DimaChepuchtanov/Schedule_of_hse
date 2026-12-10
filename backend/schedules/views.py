@@ -4,11 +4,14 @@ import logging
 from datetime import date
 from re import fullmatch
 
+from django.core.paginator import Paginator
+from django.db.models import Case, CharField, F, Value, When
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.http import require_GET
 from redis.exceptions import RedisError
 
 from .models import Schedule
+from .models.schedule import KindChoice
 from .services.public_schedule import get_public_schedule
 from .services.xlsx_reader import ScheduleFormatError
 
@@ -61,6 +64,69 @@ def parse_period(
         raise ValueError("week_start должен быть понедельником.")
 
     return module_id, kind, week_start
+
+
+@require_GET
+def schedule_history(request: HttpRequest) -> JsonResponse:
+    if not request.user.is_authenticated:
+        return json_response(
+            {"detail": "Войдите, чтобы посмотреть историю расписаний."}, status=401
+        )
+    if not request.user.is_active:
+        return json_response({"detail": "Доступ к истории расписаний закрыт."}, status=403)
+
+    kind = request.GET.get("kind", "").strip().upper()
+    status = request.GET.get("status", "").strip().lower()
+    if (kind and kind not in KindChoice.values) or status not in {
+        "",
+        "draft",
+        "published",
+        "withdrawn",
+    }:
+        return json_response({"detail": "Указан неизвестный тип или статус."}, status=400)
+
+    try:
+        page_size = int(request.GET.get("page_size", "20"))
+    except ValueError:
+        return json_response({"detail": "Размер страницы должен быть числом."}, status=400)
+    if not 1 <= page_size <= 100:
+        return json_response({"detail": "Размер страницы должен быть от 1 до 100."}, status=400)
+
+    versions = Schedule.objects.annotate(
+        status=Case(
+            When(is_published=True, then=Value("published")),
+            When(published_at__isnull=False, then=Value("withdrawn")),
+            default=Value("draft"),
+            output_field=CharField(),
+        ),
+    )
+    if kind:
+        versions = versions.filter(kind=kind)
+    if status:
+        versions = versions.filter(status=status)
+
+    rows = versions.order_by("-created_at", "-uuid").values(
+        "uuid",
+        "module_id",
+        "kind",
+        "week_start",
+        "revision",
+        "status",
+        "created_at",
+        module_number=F("module__number"),
+        academic_year=F("module__academic_year"),
+    )
+    paginator = Paginator(rows, page_size)
+    page = paginator.get_page(request.GET.get("page", "1"))
+    return json_response(
+        {
+            "results": list(page),
+            "count": paginator.count,
+            "page": page.number,
+            "page_size": page_size,
+            "pages": paginator.num_pages,
+        }
+    )
 
 
 @require_GET

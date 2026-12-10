@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
-import { ArrowRight, BookOpen, CalendarDays, FileUp, History, House, LogOut, Users } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, History, House, LogOut, Users } from "lucide-react";
 import { authApi } from "../features/auth/api.js";
 import DirectoriesSection from "../features/reference/DirectoriesSection.jsx";
 import { initials } from "../features/users/model.js";
 import { PortalBrand, TimetableArt } from "../features/portal/PortalArt.jsx";
+import ScheduleHistory from "../features/schedule/components/ScheduleHistory.jsx";
 
 const sections = [
   { key: "overview", title: "Обзор", icon: House, to: "/menu/" },
@@ -12,8 +13,7 @@ const sections = [
     description: "Вуз, корпуса, аудитории, пары и учебные модули пермского кампуса НИУ ВШЭ." },
   { key: "generate", title: "Генерация расписания", icon: CalendarDays, to: "/menu/?section=generate",
     description: "Генератор готовится к запуску. Пока можно проверить учебный план и нагрузку преподавателей." },
-  { key: "history", title: "История расписаний", icon: History, to: "/menu/?section=history",
-    description: "Здесь появятся сохранённые версии расписаний." },
+  { key: "history", title: "История расписаний", icon: History, to: "/menu/?section=history" },
 ];
 
 function Overview() {
@@ -26,10 +26,7 @@ function Overview() {
       </div>
       <TimetableArt compact />
     </section>
-    <section className="portal-recent">
-      <h2>История расписания</h2>
-      <div><CalendarDays size={46} strokeWidth={1.4} /><p>Здесь появятся сохранённые расписания</p></div>
-    </section>
+    <ScheduleHistory compact />
   </>;
 }
 
@@ -91,9 +88,11 @@ export default function MenuPage() {
       {key === "overview" ? <Overview /> : key === "profile" ? <>
         <h1>Профиль</h1><dl><dt>Имя сотрудника</dt><dd>{name}</dd><dt>Электронная почта</dt><dd>{user.login}</dd></dl>
       </> : section ? <>
-        <h1>{section.title}</h1><p>{section.description}</p>
+        <h1>{section.title}</h1>
+        {section.description && <p>{section.description}</p>}
         {key === "directories" && <DirectoriesSection />}
         {key === "generate" && <Link className="portal-primary" to="/data-import/">Проверить исходные данные <ArrowRight /></Link>}
+        {key === "history" && <ScheduleHistory />}
       </> : <Navigate to="/menu/" replace />}
     </main>
   </div>;

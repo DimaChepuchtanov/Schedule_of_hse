@@ -75,6 +75,18 @@ export async function loadScheduleVersions({ signal } = {}) {
   return data.results;
 }
 
+export async function loadScheduleHistory({ page, pageSize, kind, status }, { signal } = {}) {
+  const params = new URLSearchParams({ page: String(page), page_size: String(pageSize) });
+  if (kind) params.set("kind", kind);
+  if (status) params.set("status", status);
+
+  const data = await getJson("history/?" + params.toString(), signal);
+  if (!Array.isArray(data.results) || !Number.isInteger(data.page) || !Number.isInteger(data.pages)) {
+    throw new ScheduleApiError("Не удалось прочитать историю расписаний.");
+  }
+  return data;
+}
+
 export function loadPublishedSchedule(version, { signal } = {}) {
   if (!version?.module_id || !["BASE", "WEEKLY"].includes(version.kind)) {
     throw new ScheduleApiError("Выберите опубликованное расписание.");

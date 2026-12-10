@@ -1,0 +1,42 @@
+.schedule-history {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.schedule-history--compact { margin-top: 2.5rem; }
+.schedule-history__bar,
+.schedule-history__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+.schedule-history__bar { justify-content: space-between; }
+.schedule-history__filters label { display: grid; gap: .35rem; }
+.schedule-history select,
+.schedule-history button {
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--line, #abc0ae);
+  border-radius: .5rem;
+  padding: .55rem .75rem;
+  font: inherit;
+}
+.schedule-history button:disabled { opacity: .5; }
+.schedule-history__table {
+  overflow-x: auto;
+  border: 1px solid var(--line, #abc0ae);
+  border-radius: .75rem;
+}
+.schedule-history table { width: 100%; border-collapse: collapse; }
+.schedule-history th,
+.schedule-history td {
+  text-align: left;
+  padding: .8rem;
+  border-bottom: 1px solid var(--line, #abc0ae);
+}
+.schedule-history th { background: #eaf0e7; }
+.schedule-history tr:last-child td { border-bottom: 0; }
+.schedule-history small { display: block; margin-top: .25rem; color: #546b5d; }
+.schedule-history time { white-space: nowrap; }

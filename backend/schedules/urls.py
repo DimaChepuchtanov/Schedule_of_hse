@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .views import published_schedule, published_versions
+from .views import published_schedule, published_versions, schedule_history
 
 app_name = "schedules"
 
@@ -15,4 +15,5 @@ urlpatterns = [
         published_schedule,
         name="published-schedule",
     ),
+    path("history/", schedule_history, name="history"),
 ]
