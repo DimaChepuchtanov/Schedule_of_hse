@@ -16,7 +16,7 @@ const sections = [
   { key: "history", title: "История расписаний", icon: History, to: "/menu/?section=history" },
 ];
 
-function Overview() {
+function Overview({ canEdit }) {
   return <>
     <h1>Рабочий кабинет</h1>
     <section className="portal-feature">
@@ -26,7 +26,7 @@ function Overview() {
       </div>
       <TimetableArt compact />
     </section>
-    <ScheduleHistory compact />
+    <ScheduleHistory compact canEdit={canEdit} />
   </>;
 }
 
@@ -85,14 +85,14 @@ export default function MenuPage() {
       {error && <p role="alert">{error}</p>}
     </aside>
     <main className="portal-content">
-      {key === "overview" ? <Overview /> : key === "profile" ? <>
+      {key === "overview" ? <Overview canEdit={user.is_superuser} /> : key === "profile" ? <>
         <h1>Профиль</h1><dl><dt>Имя сотрудника</dt><dd>{name}</dd><dt>Электронная почта</dt><dd>{user.login}</dd></dl>
       </> : section ? <>
         <h1>{section.title}</h1>
         {section.description && <p>{section.description}</p>}
         {key === "directories" && <DirectoriesSection />}
         {key === "generate" && <Link className="portal-primary" to="/data-import/">Проверить исходные данные <ArrowRight /></Link>}
-        {key === "history" && <ScheduleHistory />}
+        {key === "history" && <ScheduleHistory canEdit={user.is_superuser} />}
       </> : <Navigate to="/menu/" replace />}
     </main>
   </div>;

@@ -8,6 +8,8 @@ from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.exceptions import InvalidFileException
 
+from .editor_xlsx import META_SHEET, read_editor_workbook
+
 DATE_RE = re.compile(r"(?<!\d)(\d{2}\.\d{2}\.\d{4})(?!\d)")
 PERIOD_RE = re.compile(r"\s*(\d+)\s+(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})\s*")
 WEEK_RE = re.compile(r"на\s+(\d+)\s+недел", re.IGNORECASE)
@@ -114,6 +116,12 @@ def parse_excel(source, *, filename: str) -> dict:
     times, days = {}, {}
     week_numbers, intervals = set(), set()
     try:
+        if META_SHEET in workbook:
+            try:
+                return read_editor_workbook(workbook, filename)
+            except (IndexError, KeyError, StopIteration, TypeError, ValueError) as error:
+                raise ScheduleFormatError("Некорректный файл редактируемого расписания.") from error
+
         for sheet in workbook.worksheets:
             if sheet.sheet_state != "visible":
                 continue
