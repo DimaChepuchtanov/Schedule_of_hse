@@ -1,15 +1,21 @@
 from __future__ import annotations
 
 import json
+import ssl
+import time
 import urllib.error
 import urllib.request
+import uuid
 from dataclasses import dataclass
 from typing import Any
+from urllib.parse import urlencode
 
 from project_manage.settings.config import Config
 
 from .catalog import ModelSpec
 from .exceptions import GenerationError
+
+GIGACHAT_OAUTH_URL = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
 
 
 @dataclass(frozen=True)
@@ -22,24 +28,44 @@ class ChatResult:
 class ChatClient:
     timeout_seconds = 90
 
-    def complete(self, spec: ModelSpec, messages: list[dict[str, str]]) -> ChatResult:
-        key = self._api_key(spec)
+    def __init__(self, *, timeout_seconds: int | None = None) -> None:
+        if timeout_seconds is not None:
+            self.timeout_seconds = timeout_seconds
+        self._gigachat_token = ""
+        self._gigachat_token_expires_at = 0.0
+
+    def complete(
+        self,
+        spec: ModelSpec,
+        messages: list[dict[str, str]],
+        *,
+        max_tokens: int | None = None,
+    ) -> ChatResult:
         payload = {
             "model": spec.model_id,
             "temperature": 0,
             "messages": messages,
         }
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
         headers = {
-            "Authorization": f"Bearer {key}",
             "Content-Type": "application/json",
+            "Accept": "application/json",
         }
+        if spec.provider == "gigachat":
+            headers["Authorization"] = f"Bearer {self._gigachat_access_token()}"
+        else:
+            headers["Authorization"] = f"Bearer {self._api_key(spec)}"
         if spec.provider == "openrouter":
             headers["HTTP-Referer"] = "http://127.0.0.1:8000"
             headers["X-Title"] = "Schedule HSE"
         body = json.dumps(payload).encode("utf-8")
         request = urllib.request.Request(spec.api_url, data=body, headers=headers, method="POST")
+        context = self._gigachat_ssl_context() if spec.provider == "gigachat" else None
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+            with urllib.request.urlopen(
+                request, timeout=self.timeout_seconds, context=context
+            ) as response:
                 raw = response.read().decode("utf-8")
         except urllib.error.HTTPError as error:
             detail = error.read().decode("utf-8", errors="replace")
@@ -58,7 +84,84 @@ class ChatClient:
             raise GenerationError(f"{spec.key} response has no message content.") from error
         if not isinstance(text, str) or not text.strip():
             raise GenerationError(f"{spec.key} returned an empty message.")
-        return ChatResult(text=text, model=str(data.get("model") or spec.model_id), usage=data.get("usage") or {})
+        return ChatResult(
+            text=text, model=str(data.get("model") or spec.model_id), usage=data.get("usage") or {}
+        )
+
+    def _gigachat_access_token(self) -> str:
+        now = time.time()
+        if self._gigachat_token and now < self._gigachat_token_expires_at - 60:
+            return self._gigachat_token
+
+        credentials = Config.GIGACHAT_API_KEY
+        if not credentials:
+            raise GenerationError("Set GIGACHAT_API_KEY in .env.")
+
+        scope = Config.GIGACHAT_SCOPE or "GIGACHAT_API_PERS"
+        request = urllib.request.Request(
+            GIGACHAT_OAUTH_URL,
+            data=urlencode({"scope": scope}).encode("ascii"),
+            headers={
+                "Authorization": f"Basic {credentials}",
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Accept": "application/json",
+                "RqUID": str(uuid.uuid4()),
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(
+                request,
+                timeout=self.timeout_seconds,
+                context=self._gigachat_ssl_context(),
+            ) as response:
+                raw = response.read().decode("utf-8")
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", errors="replace")
+            raise GenerationError(
+                f"GigaChat token request returned HTTP {error.code}: {detail[:500]}"
+            ) from error
+        except urllib.error.URLError as error:
+            raise GenerationError(
+                f"GigaChat token endpoint is unreachable: {error.reason}"
+            ) from error
+
+        try:
+            data = json.loads(raw)
+            token = data["access_token"]
+        except (json.JSONDecodeError, KeyError, TypeError) as error:
+            raise GenerationError("GigaChat token response is invalid.") from error
+        if not isinstance(token, str) or not token.strip():
+            raise GenerationError("GigaChat token response has no access token.")
+
+        expires_at = data.get("expires_at")
+        if isinstance(expires_at, (int, float)):
+            expiry = float(expires_at)
+            if expiry > 10_000_000_000:
+                expiry /= 1000
+        else:
+            expiry = now + 29 * 60
+        if expiry <= now:
+            expiry = now + 29 * 60
+
+        self._gigachat_token = token
+        self._gigachat_token_expires_at = expiry
+        return token
+
+    @staticmethod
+    def _gigachat_ssl_context() -> ssl.SSLContext | None:
+        ca_bundle = Config.GIGACHAT_CA_BUNDLE
+        if not ca_bundle:
+            return None
+
+        try:
+            context = ssl.create_default_context()
+            context.load_verify_locations(cafile=ca_bundle)
+        except (OSError, ssl.SSLError) as error:
+            raise GenerationError(
+                f"Could not load the GigaChat CA certificate from GIGACHAT_CA_BUNDLE: {error}"
+            ) from error
+        return context
 
     def _api_key(self, spec: ModelSpec) -> str:
         if spec.provider == "openrouter":

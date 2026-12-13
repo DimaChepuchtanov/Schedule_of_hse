@@ -32,3 +32,40 @@
 | Полозников Артём | Разработчик |
 | Усманова Дарья | Аналитик, тестировщик |
 | Могильникова Софья | Тестировщик, аналитик |
+
+## Подключение GigaChat
+
+Добавьте ключ авторизации из личного кабинета GigaChat в `.env`:
+
+```dotenv
+GIGACHAT_API_KEY=<ключ авторизации>
+GIGACHAT_SCOPE=GIGACHAT_API_PERS
+```
+
+Приложение само получает OAuth-токен; сохраняйте в `.env` именно ключ авторизации.
+
+Если запрос завершается ошибкой `CERTIFICATE_VERIFY_FAILED`, установите сертификат
+НУЦ Минцифры или задайте в `.env` путь к скачанному сертификату:
+
+```dotenv
+GIGACHAT_CA_BUNDLE=C:/path/to/russian_trusted_root_ca_pem.crt
+```
+
+Инструкция по сертификатам есть в [документации GigaChat](https://developers.sber.ru/docs/ru/gigachat/certificates).
+
+Для проверки интеграции запустите из корня репозитория:
+
+```powershell
+uv run --no-sync python backend\manage.py probe_generation_models --model gigachat:GigaChat-2-Max
+```
+
+Чтобы протестировать модель на реальном недельном наборе из 1-го курса (186 блоков,
+202 компонента), запустите:
+
+```powershell
+uv run --no-sync python backend\manage.py probe_gigachat_week --model gigachat:GigaChat-2-Pro
+```
+
+Команда отправляет все блоки одним запросом, не передавая исходные даты и пары,
+а затем проверяет пропуски и конфликты групп, преподавателей и аудиторий.
+Результат сохраняется в `gigachat_week1_reference_result.json`.

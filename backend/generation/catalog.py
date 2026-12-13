@@ -8,6 +8,7 @@ from .exceptions import GenerationError
 
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 OPENAI_CHAT_URL = "https://api.openai.com/v1/chat/completions"
+GIGACHAT_CHAT_URL = "https://api.giga.chat/v1/chat/completions"
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,17 @@ def _openai(model_id: str, label: str) -> ModelSpec:
     )
 
 
+def _gigachat(model_id: str, label: str) -> ModelSpec:
+    return ModelSpec(
+        key=f"gigachat:{model_id}",
+        provider="gigachat",
+        model_id=model_id,
+        label=label,
+        free=False,
+        api_url=GIGACHAT_CHAT_URL,
+    )
+
+
 # Three OpenRouter :free chat models for the first bake-off.
 # IDs were taken from the live OpenRouter catalog on 2026-12-06.
 FREE_OPENROUTER_MODELS: tuple[ModelSpec, ...] = (
@@ -59,8 +71,10 @@ OPENAI_MODELS: tuple[ModelSpec, ...] = (
     _openai("gpt-4o", "GPT-4o"),
 )
 
+GIGACHAT_MODELS: tuple[ModelSpec, ...] = (_gigachat("GigaChat-2-Max", "GigaChat 2 Max"),)
+
 CATALOG: dict[str, ModelSpec] = {
-    spec.key: spec for spec in (*FREE_OPENROUTER_MODELS, *OPENAI_MODELS)
+    spec.key: spec for spec in (*FREE_OPENROUTER_MODELS, *OPENAI_MODELS, *GIGACHAT_MODELS)
 }
 
 
@@ -84,8 +98,13 @@ def resolve_model(key: str | None = None) -> ModelSpec:
         if not model_id:
             raise GenerationError("OpenAI model id is empty.")
         return _openai(model_id, model_id)
+    if selected.startswith("gigachat:"):
+        model_id = selected.split(":", 1)[1]
+        if not model_id:
+            raise GenerationError("GigaChat model id is empty.")
+        return _gigachat(model_id, model_id)
     raise GenerationError(
-        "Unknown model key. Use openrouter:<id> or openai:<id>, "
+        "Unknown model key. Use openrouter:<id>, openai:<id> or gigachat:<id>, "
         f"for example {FREE_OPENROUTER_MODELS[0].key}."
     )
 

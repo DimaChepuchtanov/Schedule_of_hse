@@ -1,0 +1,538 @@
+{
+  "provider": "gigachat",
+  "model": "gigachat:GigaChat-2-Pro",
+  "upstream_model": "GigaChat-2-Pro:2.0.30.01",
+  "week": {
+    "start": "2025-09-01",
+    "end": "2025-09-07",
+    "number": 1
+  },
+  "usage": {
+    "prompt_tokens": 19797,
+    "completion_tokens": 3324,
+    "total_tokens": 23121,
+    "precached_prompt_tokens": 0
+  },
+  "validation": {
+    "valid": false,
+    "issues": [
+      "Model omitted 87 blocks.",
+      "Group ИЯ-25-1 conflicts at 2025-09-04 period 1 in blocks r7c14, r13c14.",
+      "Group РИС-25-1 conflicts at 2025-09-04 period 2 in blocks r9c3, r23c3.",
+      "Room Корпус 1/307 conflicts at 2025-09-05 period 3 in blocks r10c12, r14c8.",
+      "Group РИС-25-1 conflicts at 2025-09-06 period 1 in blocks r11c3, r15c3.",
+      "Group РИС-25-3 conflicts at 2025-09-06 period 3 in blocks r11c5, r16c5.",
+      "Teacher SRC-T013 conflicts at 2025-09-03 period 7 in blocks r13c11, r27c6.",
+      "Group РИС-25-4 conflicts at 2025-09-03 period 7 in blocks r19c6, r27c6.",
+      "Group ИЯ-25-2 conflicts at 2025-09-04 period 6 in blocks r19c15, r23c14."
+    ],
+    "summary": {
+      "blocks_requested": 186,
+      "blocks_scheduled": 99,
+      "blocks_unscheduled": 0,
+      "blocks_missing": 87,
+      "components_requested": 202,
+      "components_scheduled": 115,
+      "group_periods_requested": 220,
+      "group_periods_scheduled": 127
+    }
+  },
+  "assignments": [
+    {
+      "block_id": "r4c14",
+      "date": "2025-09-01",
+      "period": 1
+    },
+    {
+      "block_id": "r5c14",
+      "date": "2025-09-02",
+      "period": 1
+    },
+    {
+      "block_id": "r5c15",
+      "date": "2025-09-01",
+      "period": 2
+    },
+    {
+      "block_id": "r6c14",
+      "date": "2025-09-02",
+      "period": 2
+    },
+    {
+      "block_id": "r6c15",
+      "date": "2025-09-03",
+      "period": 1
+    },
+    {
+      "block_id": "r7c14",
+      "date": "2025-09-04",
+      "period": 1
+    },
+    {
+      "block_id": "r9c3",
+      "date": "2025-09-04",
+      "period": 2
+    },
+    {
+      "block_id": "r10c3",
+      "date": "2025-09-05",
+      "period": 1
+    },
+    {
+      "block_id": "r10c11",
+      "date": "2025-09-05",
+      "period": 2
+    },
+    {
+      "block_id": "r10c12",
+      "date": "2025-09-05",
+      "period": 3
+    },
+    {
+      "block_id": "r10c13",
+      "date": "2025-09-05",
+      "period": 4
+    },
+    {
+      "block_id": "r10c14",
+      "date": "2025-09-05",
+      "period": 5
+    },
+    {
+      "block_id": "r11c3",
+      "date": "2025-09-06",
+      "period": 1
+    },
+    {
+      "block_id": "r11c4",
+      "date": "2025-09-06",
+      "period": 2
+    },
+    {
+      "block_id": "r11c5",
+      "date": "2025-09-06",
+      "period": 3
+    },
+    {
+      "block_id": "r11c6",
+      "date": "2025-09-06",
+      "period": 4
+    },
+    {
+      "block_id": "r11c7",
+      "date": "2025-09-06",
+      "period": 5
+    },
+    {
+      "block_id": "r11c9",
+      "date": "2025-09-06",
+      "period": 6
+    },
+    {
+      "block_id": "r11c11",
+      "date": "2025-09-06",
+      "period": 7
+    },
+    {
+      "block_id": "r11c12",
+      "date": "2025-09-06",
+      "period": 8
+    },
+    {
+      "block_id": "r11c14",
+      "date": "2025-09-06",
+      "period": 1
+    },
+    {
+      "block_id": "r11c15",
+      "date": "2025-09-06",
+      "period": 2
+    },
+    {
+      "block_id": "r12c3",
+      "date": "2025-09-01",
+      "period": 3
+    },
+    {
+      "block_id": "r12c5",
+      "date": "2025-09-01",
+      "period": 4
+    },
+    {
+      "block_id": "r12c6",
+      "date": "2025-09-01",
+      "period": 5
+    },
+    {
+      "block_id": "r12c7",
+      "date": "2025-09-01",
+      "period": 6
+    },
+    {
+      "block_id": "r12c8",
+      "date": "2025-09-01",
+      "period": 7
+    },
+    {
+      "block_id": "r12c9",
+      "date": "2025-09-01",
+      "period": 8
+    },
+    {
+      "block_id": "r12c11",
+      "date": "2025-09-02",
+      "period": 1
+    },
+    {
+      "block_id": "r12c12",
+      "date": "2025-09-02",
+      "period": 2
+    },
+    {
+      "block_id": "r12c14",
+      "date": "2025-09-02",
+      "period": 3
+    },
+    {
+      "block_id": "r12c15",
+      "date": "2025-09-02",
+      "period": 4
+    },
+    {
+      "block_id": "r13c3",
+      "date": "2025-09-03",
+      "period": 1
+    },
+    {
+      "block_id": "r13c4",
+      "date": "2025-09-03",
+      "period": 2
+    },
+    {
+      "block_id": "r13c5",
+      "date": "2025-09-03",
+      "period": 3
+    },
+    {
+      "block_id": "r13c7",
+      "date": "2025-09-03",
+      "period": 4
+    },
+    {
+      "block_id": "r13c8",
+      "date": "2025-09-03",
+      "period": 5
+    },
+    {
+      "block_id": "r13c9",
+      "date": "2025-09-03",
+      "period": 6
+    },
+    {
+      "block_id": "r13c11",
+      "date": "2025-09-03",
+      "period": 7
+    },
+    {
+      "block_id": "r13c12",
+      "date": "2025-09-03",
+      "period": 8
+    },
+    {
+      "block_id": "r13c14",
+      "date": "2025-09-04",
+      "period": 1
+    },
+    {
+      "block_id": "r13c15",
+      "date": "2025-09-04",
+      "period": 2
+    },
+    {
+      "block_id": "r14c5",
+      "date": "2025-09-05",
+      "period": 1
+    },
+    {
+      "block_id": "r14c7",
+      "date": "2025-09-05",
+      "period": 2
+    },
+    {
+      "block_id": "r14c8",
+      "date": "2025-09-05",
+      "period": 3
+    },
+    {
+      "block_id": "r14c9",
+      "date": "2025-09-05",
+      "period": 4
+    },
+    {
+      "block_id": "r15c3",
+      "date": "2025-09-06",
+      "period": 1
+    },
+    {
+      "block_id": "r15c11",
+      "date": "2025-09-06",
+      "period": 2
+    },
+    {
+      "block_id": "r16c5",
+      "date": "2025-09-06",
+      "period": 3
+    },
+    {
+      "block_id": "r16c12",
+      "date": "2025-09-06",
+      "period": 4
+    },
+    {
+      "block_id": "r17c14",
+      "date": "2025-09-01",
+      "period": 5
+    },
+    {
+      "block_id": "r17c15",
+      "date": "2025-09-01",
+      "period": 6
+    },
+    {
+      "block_id": "r18c14",
+      "date": "2025-09-02",
+      "period": 5
+    },
+    {
+      "block_id": "r18c15",
+      "date": "2025-09-02",
+      "period": 6
+    },
+    {
+      "block_id": "r19c3",
+      "date": "2025-09-03",
+      "period": 5
+    },
+    {
+      "block_id": "r19c5",
+      "date": "2025-09-03",
+      "period": 6
+    },
+    {
+      "block_id": "r19c6",
+      "date": "2025-09-03",
+      "period": 7
+    },
+    {
+      "block_id": "r19c7",
+      "date": "2025-09-03",
+      "period": 8
+    },
+    {
+      "block_id": "r19c14",
+      "date": "2025-09-04",
+      "period": 5
+    },
+    {
+      "block_id": "r19c15",
+      "date": "2025-09-04",
+      "period": 6
+    },
+    {
+      "block_id": "r20c3",
+      "date": "2025-09-05",
+      "period": 5
+    },
+    {
+      "block_id": "r20c5",
+      "date": "2025-09-05",
+      "period": 6
+    },
+    {
+      "block_id": "r20c7",
+      "date": "2025-09-05",
+      "period": 7
+    },
+    {
+      "block_id": "r20c11",
+      "date": "2025-09-05",
+      "period": 8
+    },
+    {
+      "block_id": "r20c14",
+      "date": "2025-09-06",
+      "period": 5
+    },
+    {
+      "block_id": "r20c15",
+      "date": "2025-09-06",
+      "period": 6
+    },
+    {
+      "block_id": "r21c4",
+      "date": "2025-09-01",
+      "period": 7
+    },
+    {
+      "block_id": "r21c5",
+      "date": "2025-09-01",
+      "period": 8
+    },
+    {
+      "block_id": "r21c7",
+      "date": "2025-09-02",
+      "period": 1
+    },
+    {
+      "block_id": "r21c8",
+      "date": "2025-09-02",
+      "period": 2
+    },
+    {
+      "block_id": "r21c9",
+      "date": "2025-09-02",
+      "period": 3
+    },
+    {
+      "block_id": "r21c10",
+      "date": "2025-09-02",
+      "period": 4
+    },
+    {
+      "block_id": "r21c11",
+      "date": "2025-09-02",
+      "period": 5
+    },
+    {
+      "block_id": "r21c12",
+      "date": "2025-09-02",
+      "period": 6
+    },
+    {
+      "block_id": "r22c12",
+      "date": "2025-09-03",
+      "period": 1
+    },
+    {
+      "block_id": "r23c3",
+      "date": "2025-09-04",
+      "period": 2
+    },
+    {
+      "block_id": "r23c4",
+      "date": "2025-09-04",
+      "period": 3
+    },
+    {
+      "block_id": "r23c7",
+      "date": "2025-09-04",
+      "period": 4
+    },
+    {
+      "block_id": "r23c12",
+      "date": "2025-09-04",
+      "period": 5
+    },
+    {
+      "block_id": "r23c14",
+      "date": "2025-09-04",
+      "period": 6
+    },
+    {
+      "block_id": "r24c3",
+      "date": "2025-09-05",
+      "period": 2
+    },
+    {
+      "block_id": "r24c4",
+      "date": "2025-09-05",
+      "period": 3
+    },
+    {
+      "block_id": "r24c5",
+      "date": "2025-09-05",
+      "period": 4
+    },
+    {
+      "block_id": "r24c7",
+      "date": "2025-09-05",
+      "period": 5
+    },
+    {
+      "block_id": "r24c12",
+      "date": "2025-09-05",
+      "period": 6
+    },
+    {
+      "block_id": "r25c3",
+      "date": "2025-09-06",
+      "period": 2
+    },
+    {
+      "block_id": "r25c4",
+      "date": "2025-09-06",
+      "period": 3
+    },
+    {
+      "block_id": "r25c5",
+      "date": "2025-09-06",
+      "period": 4
+    },
+    {
+      "block_id": "r25c12",
+      "date": "2025-09-06",
+      "period": 5
+    },
+    {
+      "block_id": "r26c3",
+      "date": "2025-09-01",
+      "period": 7
+    },
+    {
+      "block_id": "r26c4",
+      "date": "2025-09-01",
+      "period": 8
+    },
+    {
+      "block_id": "r26c12",
+      "date": "2025-09-02",
+      "period": 7
+    },
+    {
+      "block_id": "r27c6",
+      "date": "2025-09-03",
+      "period": 7
+    },
+    {
+      "block_id": "r28c3",
+      "date": "2025-09-04",
+      "period": 7
+    },
+    {
+      "block_id": "r28c4",
+      "date": "2025-09-04",
+      "period": 8
+    },
+    {
+      "block_id": "r29c3",
+      "date": "2025-09-05",
+      "period": 7
+    },
+    {
+      "block_id": "r29c4",
+      "date": "2025-09-05",
+      "period": 8
+    },
+    {
+      "block_id": "r30c3",
+      "date": "2025-09-06",
+      "period": 7
+    },
+    {
+      "block_id": "r30c4",
+      "date": "2025-09-06",
+      "period": 8
+    }
+  ],
+  "unscheduled": []
+}
