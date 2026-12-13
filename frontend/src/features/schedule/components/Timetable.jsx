@@ -4,6 +4,13 @@ import Icon from "./Icon.jsx";
 import LessonCard from "./LessonCard.jsx";
 import ScheduleState from "./ScheduleState.jsx";
 
+const LESSON_DRAG_TYPE = "application/x-hse-lesson";
+
+function startLessonDrag(event, entry) {
+  event.dataTransfer.effectAllowed = "move";
+  event.dataTransfer.setData(LESSON_DRAG_TYPE, entry.id);
+}
+
 function TimeLabel({ time }) {
   return (
     <span className="sp-time">
@@ -14,7 +21,9 @@ function TimeLabel({ time }) {
   );
 }
 
-export default function Timetable({ data, entries, mode, day, base = false, onDay, onOpen }) {
+export default function Timetable({
+  data, entries, mode, day, base = false, onDay, onOpen, onMove, commentedLessons, overlappingLessons,
+}) {
   const today = todayISO();
   const bySlot = useMemo(() => {
     const result = new Map();
@@ -41,7 +50,13 @@ export default function Timetable({ data, entries, mode, day, base = false, onDa
             <TimeLabel time={time} />
             <div className="sp-day-slot__lessons">
               {bySlot.get(day + "|" + time.period).map((entry) => (
-                <LessonCard key={entry.id} entry={entry} onOpen={onOpen} />
+                <LessonCard
+                  key={entry.id}
+                  entry={entry}
+                  onOpen={onOpen}
+                  commented={commentedLessons?.has(entry.id)}
+                  overlapping={overlappingLessons?.has(entry.id)}
+                />
               ))}
             </div>
           </div>
@@ -50,6 +65,7 @@ export default function Timetable({ data, entries, mode, day, base = false, onDa
     );
   }
 
+  const DayHeading = onDay ? "button" : "span";
   return (
     <div className="sp-table-scroll" role="region" aria-label="Таблица расписания на неделю" tabIndex={0}>
       <table className="sp-table">
@@ -59,11 +75,15 @@ export default function Timetable({ data, entries, mode, day, base = false, onDa
             <th scope="col" className="sp-table__time-head"><Icon name="clock" size={16} /><span>Пара</span></th>
             {data.days.map((item) => (
               <th scope="col" key={item.date} className={!base && item.date === today ? "sp-table__today" : ""}>
-                <button className="sp-day-heading" onClick={() => onDay(item.date)} type="button">
+                <DayHeading
+                  className="sp-day-heading"
+                  onClick={onDay ? () => onDay(item.date) : undefined}
+                  type={onDay ? "button" : undefined}
+                >
                   <span>{item.name}</span>
                   {!base && isDate(item.date) && <strong>{formatDate(item.date, { month: "short" })}</strong>}
                   {!base && item.date === today && <small>Сегодня</small>}
-                </button>
+                </DayHeading>
               </th>
             ))}
           </tr>
@@ -75,10 +95,33 @@ export default function Timetable({ data, entries, mode, day, base = false, onDa
               {data.days.map((item) => {
                 const lessons = bySlot.get(item.date + "|" + time.period) || [];
                 return (
-                  <td key={item.date} className={!base && item.date === today ? "sp-table__today" : ""}>
+                  <td
+                    key={item.date}
+                    className={!base && item.date === today ? "sp-table__today" : ""}
+                    onDragOver={onMove ? (event) => {
+                      if (event.dataTransfer.types.includes(LESSON_DRAG_TYPE)) {
+                        event.preventDefault();
+                        event.dataTransfer.dropEffect = "move";
+                      }
+                    } : undefined}
+                    onDrop={onMove ? (event) => {
+                      const id = event.dataTransfer.getData(LESSON_DRAG_TYPE);
+                      if (id) {
+                        event.preventDefault();
+                        onMove(id, item.date, time.period);
+                      }
+                    } : undefined}
+                  >
                     <div className="sp-cell">
                       {lessons.length ? lessons.map((entry) => (
-                        <LessonCard key={entry.id} entry={entry} onOpen={onOpen} />
+                        <LessonCard
+                          key={entry.id}
+                          entry={entry}
+                          onOpen={onOpen}
+                          onDragStart={onMove ? startLessonDrag : undefined}
+                          commented={commentedLessons?.has(entry.id)}
+                          overlapping={overlappingLessons?.has(entry.id)}
+                        />
                       )) : <span className="sp-cell__empty" aria-label="Нет занятий">·</span>}
                     </div>
                   </td>

@@ -4,6 +4,8 @@ from django.core.cache import cache
 
 from schedules.models import Schedule
 
+from .xlsx_reader import read_schedule_xlsx
+
 READER_VERSION = 1
 
 
@@ -25,5 +27,9 @@ def get_public_schedule(*, module_id: int, kind: str, week_start: date | None = 
 
     data = cache.get(cache_key)
 
-    if data is not None:
+    if isinstance(data, dict):
         return data
+
+    data = read_schedule_xlsx(version.xlsx_file)
+    cache.set(cache_key, data)
+    return data

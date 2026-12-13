@@ -6,6 +6,7 @@ from uuid import uuid4
 from django.core.validators import FileExtensionValidator, MinValueValidator
 from django.db.models import (
     PROTECT,
+    SET_NULL,
     BooleanField,
     CharField,
     DateField,
@@ -36,6 +37,15 @@ def schedule_upload_to(instance, filename: str) -> str:
 
 class Schedule(Model):
     uuid: UUIDField[UUID, UUID] = UUIDField(primary_key=True, default=uuid4, editable=False)
+
+    parent_version = ForeignKey(
+        "self",
+        on_delete=SET_NULL,
+        related_name="edited_versions",
+        verbose_name="Исходная версия расписания",
+        null=True,
+        blank=True,
+    )
 
     module = ForeignKey(
         "sources.AcademicModule",
