@@ -23,6 +23,7 @@ dependencies = [
     "openpyxl",
     "celery[redis]==5.7.0",
     "msgspec",
+    "ortools",
 ]
 
 [dependency-groups]
