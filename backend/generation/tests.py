@@ -6,11 +6,15 @@ from unittest.mock import patch
 from django.test import SimpleTestCase
 
 from generation.catalog import FREE_OPENROUTER_MODELS, resolve_model
+from generation.constraints import parse_restriction
 from generation.engine import generate_schedule
 from generation.exceptions import GenerationError
-from generation.parsing import extract_json, normalize_schedule
+from generation.parsing import extract_json, normalize_amendment_payload, normalize_schedule
 from generation.providers import GIGACHAT_OAUTH_URL, ChatClient
 from generation.reference_week import (
+    apply_assignment_changes,
+    apply_safe_amendments,
+    build_amendment_messages,
     build_reference_week_messages,
     load_reference_week,
     validate_reference_week_response,
@@ -265,3 +269,237 @@ class GenerationContractTests(SimpleTestCase):
 
         self.assertFalse(validation["valid"])
         self.assertTrue(any("Group G1 conflicts" in issue for issue in validation["issues"]))
+
+    def test_restriction_parser_distinguishes_only_monday_from_day_off(self):
+        only_monday = parse_restriction("Только понедельник")
+        day_off = parse_restriction("Понедельник")
+        computer = parse_restriction("Компьютерный класс")
+
+        self.assertEqual(set(only_monday.days_only), {0})
+        self.assertEqual(set(only_monday.days_off), set())
+        self.assertEqual(set(day_off.days_off), {0})
+        self.assertEqual(set(day_off.days_only), set())
+        self.assertTrue(computer.computer_room)
+        self.assertFalse(computer.days_off)
+        self.assertFalse(computer.days_only)
+
+    def test_amendment_prompt_sends_only_violating_blocks(self):
+        metadata, dataset = load_reference_week(
+            Path(__file__).resolve().parents[2]
+            / "test_data"
+            / "first_course_september_2025_week1_reference_input.json"
+        )
+        assignments = [
+            {
+                "block_id": "r25c14",
+                "date": "2025-09-04",
+                "period": 3,
+                "building": "Корпус 2",
+                "room": "306",
+            },
+            {
+                "block_id": "r10c3",
+                "date": "2025-09-02",
+                "period": 1,
+                "building": "Корпус 2",
+                "room": "220",
+            },
+        ]
+        messages = build_amendment_messages(metadata, dataset, assignments)
+        payload = json.loads(messages[1]["content"].split("\n", 1)[1])
+
+        self.assertIn("week_grid", payload)
+        self.assertIn("notes", payload)
+        self.assertIn("open", messages[0]["content"])
+        self.assertIn("Нельзя сваливать", messages[0]["content"])
+        self.assertEqual(len(payload["notes"]), 7)
+        self.assertIn("только по понедельникам", messages[1]["content"])
+        self.assertIn("компьютерном классе", messages[1]["content"])
+        self.assertIn("4 сентября", messages[1]["content"])
+        self.assertIn("не ставить пары в субботу", messages[1]["content"])
+        self.assertIn("только в корпусе 1", messages[1]["content"])
+        self.assertNotIn("source_date", messages[1]["content"])
+        note_blocks = {block["id"]: block for note in payload["notes"] for block in note["blocks"]}
+        self.assertIn("r25c14", note_blocks)
+        self.assertIn("r10c3", note_blocks)
+        self.assertTrue(note_blocks["r25c14"]["open"])
+        self.assertTrue(
+            any(item["id"] == "r25c14" for item in payload["week_grid"]["2025-09-04"]["3"])
+        )
+
+    def test_amendment_changes_are_merged_and_constraint_checked(self):
+        metadata = {"reference_period": {"start": "2025-09-01", "end": "2025-09-07"}}
+        dataset = {
+            "time_slots": [{"number": "1"}, {"number": "2"}],
+            "computer_rooms": [{"building": "Корпус 1", "number": "301"}],
+            "constraints": [
+                {
+                    "id": "c-computer",
+                    "text": "Компьютерный класс",
+                    "block_ids": ["block-1"],
+                }
+            ],
+            "lesson_blocks": [
+                {
+                    "id": "block-1",
+                    "groups": ["G1"],
+                    "components": [
+                        {
+                            "subject": "Алгебра",
+                            "lesson_type": "Семинар",
+                            "teachers": [{"code": "T1", "name": "Teacher"}],
+                            "room": {"building": "Корпус 2", "number": "220"},
+                        }
+                    ],
+                }
+            ],
+        }
+        assignments = [
+            {
+                "block_id": "block-1",
+                "date": "2025-09-01",
+                "period": 1,
+                "building": "Корпус 2",
+                "room": "220",
+            }
+        ]
+        updated, overrides = apply_assignment_changes(
+            assignments,
+            [{"block_id": "block-1", "building": "Корпус 1", "room": "301"}],
+        )
+        validation = validate_reference_week_response(
+            dataset,
+            metadata,
+            {"assignments": updated, "unscheduled": []},
+            room_overrides=overrides,
+        )
+        self.assertEqual(overrides["block-1"], ("Корпус 1", "301"))
+        self.assertTrue(validation["valid"])
+
+    def test_amendment_payload_accepts_assignments_and_omitted_unscheduled(self):
+        payload = normalize_amendment_payload(
+            {"assignments": [{"block_id": "r10c3", "date": "2025-09-01", "period": 1}]}
+        )
+        self.assertEqual(payload["changes"][0]["block_id"], "r10c3")
+        self.assertEqual(payload["unscheduled"], [])
+
+        wrapped = normalize_amendment_payload(
+            {"result": {"правки": [{"block_id": "r21c5", "date": "2025-09-01", "period": 2}]}}
+        )
+        self.assertEqual(wrapped["changes"][0]["block_id"], "r21c5")
+        self.assertEqual(extract_json('[{"block_id": "r10c3"}]')["changes"][0]["block_id"], "r10c3")
+        fenced = (
+            '```json\n{"changes":[{"block_id":"r7c14","date":"2025-09-01","period":4},'
+            '{"block_id":"r21c5","date":"2025-09-01","period":5"}],"unscheduled":[]}\n```'
+        )
+        self.assertEqual(
+            [item["block_id"] for item in extract_json(fenced)["changes"]],
+            ["r7c14", "r21c5"],
+        )
+
+    def test_safe_amendments_reject_clashes_and_repair_constraints(self):
+        metadata = {"reference_period": {"start": "2025-09-01", "end": "2025-09-07"}}
+        dataset = {
+            "time_slots": [{"number": "1"}, {"number": "2"}],
+            "computer_rooms": [{"building": "Корпус 1", "number": "301"}],
+            "constraints": [
+                {
+                    "id": "c-monday-only",
+                    "text": "Только понедельник",
+                    "teacher_code": "T2",
+                    "block_ids": ["move-me"],
+                }
+            ],
+            "lesson_blocks": [
+                {
+                    "id": "busy",
+                    "groups": ["G1"],
+                    "components": [
+                        {
+                            "subject": "A",
+                            "lesson_type": "Лекция",
+                            "teachers": [{"code": "T1", "name": "One"}],
+                            "room": {"building": "Корпус 2", "number": "101"},
+                        }
+                    ],
+                },
+                {
+                    "id": "move-me",
+                    "groups": ["G1"],
+                    "components": [
+                        {
+                            "subject": "B",
+                            "lesson_type": "Семинар",
+                            "teachers": [{"code": "T2", "name": "Two"}],
+                            "room": {"building": "Корпус 2", "number": "202"},
+                        }
+                    ],
+                },
+            ],
+        }
+        assignments = [
+            {
+                "block_id": "busy",
+                "date": "2025-09-01",
+                "period": 1,
+                "building": "Корпус 2",
+                "room": "101",
+            },
+            {
+                "block_id": "move-me",
+                "date": "2025-09-04",
+                "period": 1,
+                "building": "Корпус 2",
+                "room": "202",
+            },
+        ]
+        result = apply_safe_amendments(
+            metadata,
+            dataset,
+            assignments,
+            [{"block_id": "move-me", "date": "2025-09-01", "period": 1}],
+        )
+        moved = {item["block_id"]: item for item in result["assignments"]}
+        self.assertEqual(moved["busy"]["date"], "2025-09-01")
+        self.assertEqual(moved["busy"]["period"], 1)
+        self.assertEqual(moved["move-me"]["date"], "2025-09-01")
+        self.assertEqual(moved["move-me"]["period"], 2)
+        self.assertTrue(any(item.get("snapped") for item in result["accepted_changes"]))
+
+        swapped = apply_safe_amendments(
+            metadata,
+            dataset,
+            assignments,
+            [
+                {"block_id": "busy", "date": "2025-09-01", "period": 2},
+                {"block_id": "move-me", "date": "2025-09-01", "period": 1},
+            ],
+        )
+        after = {item["block_id"]: item for item in swapped["assignments"]}
+        self.assertEqual(after["busy"]["period"], 2)
+        self.assertEqual(after["move-me"]["date"], "2025-09-01")
+        self.assertEqual(after["move-me"]["period"], 1)
+        self.assertFalse(any(item.get("snapped") for item in swapped["accepted_changes"]))
+
+        piled = apply_safe_amendments(
+            metadata,
+            dataset,
+            assignments,
+            [
+                {"block_id": "busy", "date": "2025-09-01", "period": 1},
+                {"block_id": "move-me", "date": "2025-09-01", "period": 1},
+            ],
+        )
+        piled_by_id = {item["block_id"]: item for item in piled["assignments"]}
+        self.assertNotEqual(
+            (piled_by_id["busy"]["date"], piled_by_id["busy"]["period"]),
+            (piled_by_id["move-me"]["date"], piled_by_id["move-me"]["period"]),
+        )
+        validation = validate_reference_week_response(
+            dataset,
+            metadata,
+            {"assignments": piled["assignments"], "unscheduled": []},
+            room_overrides=piled["room_overrides"],
+            check_notes=False,
+        )
+        self.assertTrue(validation["valid"], validation["issues"])

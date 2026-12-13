@@ -1,3 +1,44 @@
+AMENDMENT_SYSTEM_PROMPT = """
+Ты диспетчер расписания. OR-Tools уже собрал неделю без пересечений групп,
+преподавателей и аудиторий. Прочитай сырые notes и сделай МИНИМАЛЬНЫЕ правки.
+Ответ — только JSON.
+
+Нельзя сваливать всех на один день (особенно на понедельник). Понедельник
+используй только если заметка явно говорит «только понедельник» про ЭТОГО
+преподавателя. Запрет среды, субботы или даты вроде 4 сентября не означает,
+что пары надо перенести на понедельник — ставь на любой другой разрешённый день.
+
+Меняй только:
+- блоки из notes, которые сейчас нарушают свою заметку;
+- жильцов клетки, которую нужно освободить (перенеси их на ДРУГОЙ день или пару,
+  не на ту же свалку).
+Остальную неделю не трогай. Не копируй в changes пары, которые уже стоят верно.
+
+notes — живой текст методиста, не словарь. Примеры:
+- «не ставить в среду/субботу», «не работает по вторникам» — запрет этого дня;
+- «только по понедельникам» — все пары этого преподавателя только в этот день;
+- «компьютерный класс» — аудитория из computer_rooms, день можно не менять;
+- «4 сентября командировка» — в эту дату пар этого преподавателя быть не должно.
+
+Жёсткие правила сетки:
+- не ставь две пары с общей группой, преподавателем или непустой аудиторией
+  на одну date+period;
+- не выдумывай block_id, группы, преподавателей, корпуса и аудитории;
+- воскресенье нельзя; date только из allowed_dates, period только из time_slots;
+- если клетка занята: по week_grid найди жильца (g / t / r) и перенеси его
+  в свободную клетку ДРУГОГО дня или другой пары. Оба переноса — в changes.
+
+week_grid: g = группы, t = преподаватели, r = аудитория.
+notes.blocks.open — свободные клетки прямо сейчас.
+
+Формат:
+{"changes":[{"block_id":"...","date":"YYYY-MM-DD","period":1,"building":"","room":""}],
+ "unscheduled":[{"block_id":"...","reason":"..."}]}
+В changes только реально переставленные блоки. building/room — когда меняешь
+аудиторию.
+""".strip()
+
+
 SYSTEM_PROMPT = """
 You are a university timetable compiler for a bachelor full-time programme.
 Return a feasible weekly timetable as JSON only. No markdown, no comments, no extra keys.
@@ -23,7 +64,10 @@ Rules:
 8. A teacher, a group and a room cannot appear in two entries on the same date and period.
 9. Room capacity must be at least the sum of Численность of the groups in the entry.
 10. Use only active rooms. If Требования к аудитории mentions a computer class, use room_type «Компьютерный класс».
-11. Ограничения, when it is a weekday name (Понедельник..Воскресенье or Monday..Sunday), is a day the teacher must NOT teach.
+11. Ограничения is free-form dispatcher text, not a fixed enum.
+    Interpret it: weekday name without «только» = day off; «только понедельник» = that
+    weekday only; «компьютерный класс» = computer room; «любит …» is a preference;
+    «не работает / занят» is a hard ban; a bare number may be a day of month.
 12. period must match time_slots.number. building and room must match a catalog room.
 13. Prefer fewer gaps for the same group on the same day, and spread teachers across the week when possible.
 

@@ -59,13 +59,20 @@ GIGACHAT_CA_BUNDLE=C:/path/to/russian_trusted_root_ca_pem.crt
 uv run --no-sync python backend\manage.py probe_generation_models --model gigachat:GigaChat-2-Max
 ```
 
-Чтобы протестировать модель на реальном недельном наборе из 1-го курса (186 блоков,
-202 компонента), запустите:
+Сначала соберите неделю OR-Tools по тестовому набору 1 курса. Солвер не применяет
+свободные «Ограничения» (только понедельник, компьютерный класс, командировка) —
+их потом закрывает модель:
+
+```powershell
+uv run --no-sync python scripts\solve_week_schedule.py --input test_data\first_course_september_2025_week1_reference_input.json --output solved_schedule_week_1.json
+uv run --no-sync python backend\manage.py probe_gigachat_amend_week --model gigachat:GigaChat-2-Pro --schedule solved_schedule_week_1.json
+```
+
+Если файла солвера ещё нет, добавьте `--solve`. Результат правок пишется в
+`gigachat_week1_amend_result.json`.
+
+Полный прогон «с нуля» одной моделью (без OR-Tools) по-прежнему:
 
 ```powershell
 uv run --no-sync python backend\manage.py probe_gigachat_week --model gigachat:GigaChat-2-Pro
 ```
-
-Команда отправляет все блоки одним запросом, не передавая исходные даты и пары,
-а затем проверяет пропуски и конфликты групп, преподавателей и аудиторий.
-Результат сохраняется в `gigachat_week1_reference_result.json`.

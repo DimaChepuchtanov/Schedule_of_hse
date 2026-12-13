@@ -97,7 +97,9 @@ def evaluate(payload: dict[str, Any], schedule: dict[str, Any]) -> ScoreReport:
         unknown = [code for code in entry["groups"] if code not in groups]
         if unknown:
             report.hard.append(f"{where}: unknown groups {unknown}.")
-        headcount = sum(int(groups[code]["Численность"]) for code in entry["groups"] if code in groups)
+        headcount = sum(
+            int(groups[code]["Численность"]) for code in entry["groups"] if code in groups
+        )
         if room is not None and headcount > int(room["capacity"]):
             report.hard.append(f"{where}: {headcount} students exceed capacity {room['capacity']}.")
         if _needs_computer(payload, entry) and room is not None:
@@ -127,7 +129,9 @@ def evaluate(payload: dict[str, Any], schedule: dict[str, Any]) -> ScoreReport:
             )
         expected_name = teacher_names.get(entry["teacher_code"])
         if expected_name and expected_name != entry["teacher"]:
-            report.hard.append(f"{where}: teacher name does not match code {entry['teacher_code']}.")
+            report.hard.append(
+                f"{where}: teacher name does not match code {entry['teacher_code']}."
+            )
         cohorts = {
             (groups[code]["Направление"], groups[code]["Курс"])
             for code in entry["groups"]
@@ -137,9 +141,9 @@ def evaluate(payload: dict[str, Any], schedule: dict[str, Any]) -> ScoreReport:
             report.hard.append(f"{where}: groups belong to different directions or courses.")
         direction, course = next(iter(cohorts), ("", ""))
         kind = _lesson_kind(entry["lesson_type"])
-        spent[
-            (entry["teacher_code"], entry["subject"], kind, str(direction), str(course))
-        ] += HOURS_PER_PERIOD
+        spent[(entry["teacher_code"], entry["subject"], kind, str(direction), str(course))] += (
+            HOURS_PER_PERIOD
+        )
 
     for key, hours in spent.items():
         budget = teacher_budget.get(key)
@@ -150,21 +154,16 @@ def evaluate(payload: dict[str, Any], schedule: dict[str, Any]) -> ScoreReport:
             )
         elif hours > budget:
             report.hard.append(
-                f"teacher {key[0]} exceeds {key[2]} hours for «{key[1]}»: "
-                f"{hours} > {budget}."
+                f"teacher {key[0]} exceeds {key[2]} hours for «{key[1]}»: {hours} > {budget}."
             )
 
     required = _required_hours(payload)
     for key, hours in required.items():
         got = delivered.get(key, 0)
         if got < hours:
-            report.hard.append(
-                f"{key[2]} is short of {key[1]} «{key[0]}»: {got} of {hours} hours."
-            )
+            report.hard.append(f"{key[2]} is short of {key[1]} «{key[0]}»: {got} of {hours} hours.")
         elif got > hours:
-            report.soft.append(
-                f"{key[2]} has extra {key[1]} «{key[0]}»: {got} instead of {hours}."
-            )
+            report.soft.append(f"{key[2]} has extra {key[1]} «{key[0]}»: {got} instead of {hours}.")
 
     for (_group, _day), periods in day_periods.items():
         ordered = sorted(periods)
@@ -199,8 +198,7 @@ def _entry_room_requirements(payload: dict[str, Any], entry: dict[str, Any]) -> 
             targets = {
                 code
                 for code, group in groups.items()
-                if group["Направление"] == row["Направление"]
-                and group["Курс"] == row["Курс"]
+                if group["Направление"] == row["Направление"] and group["Курс"] == row["Курс"]
             }
         else:
             targets = {code.strip() for code in audience.split(",") if code.strip()}

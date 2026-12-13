@@ -1,0 +1,4527 @@
+{
+  "solver": "ortools-cp-sat",
+  "week": {
+    "start": "2025-09-01",
+    "end": "2025-09-07",
+    "number": 1
+  },
+  "status": "OPTIMAL",
+  "objective": 185983500.0,
+  "best_bound": 185983500.0,
+  "wall_time_seconds": 26.347,
+  "summary": {
+    "blocks_requested": 186,
+    "blocks_scheduled": 186,
+    "blocks_unscheduled": 0,
+    "lesson_periods_requested": 202,
+    "lesson_periods_scheduled": 202,
+    "lesson_periods_unscheduled": 0,
+    "group_periods_requested": 220,
+    "group_periods_scheduled": 220
+  },
+  "schedule": {
+    "entries": [
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r4c14",
+        "raw": "(ДОЦ) Основы российской государственности\n\nИсмакаева И.Д. (401[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T023",
+        "teacher": "Морозова И.С., Войшко О.О.",
+        "teacher_codes": [
+          "SRC-T023",
+          "SRC-T005"
+        ],
+        "teachers": [
+          "Морозова И.С.",
+          "Войшко О.О."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r29c15",
+        "raw": "Практ. курс англ.языка\n\nМорозова И.С. (305[2], 2)\nВойшко О.О. (308[2], 3)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r23c7",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (115[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T025",
+        "teacher": "Налескина Д.О.",
+        "teacher_codes": [
+          "SRC-T025"
+        ],
+        "teachers": [
+          "Налескина Д.О."
+        ],
+        "building": "Корпус 2",
+        "room": "210",
+        "subgroup": "4",
+        "source_block": "r27c8",
+        "raw": "Цифровая грамотность\n\nНалескина Д.О. (210[2], 4)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "305",
+        "subgroup": "",
+        "source_block": "r19c9",
+        "raw": "Математический анализ I\n\nЕремеева  Ю.Д. (305[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Психология",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T041",
+        "teacher": "Федотова В.А.",
+        "teacher_codes": [
+          "SRC-T041"
+        ],
+        "teachers": [
+          "Федотова В.А."
+        ],
+        "building": "Корпус 2",
+        "room": "315",
+        "subgroup": "",
+        "source_block": "r21c10",
+        "raw": "Психология\n\nФедотова  В.А. (315[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Креативные индустрии: направления, тенденции, технологии",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T026",
+        "teacher": "Ощепков О.Е.",
+        "teacher_codes": [
+          "SRC-T026"
+        ],
+        "teachers": [
+          "Ощепков О.Е."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r30c11",
+        "raw": "Креативные индустрии: направления, тенденции, технологии\n\nОщепков  О.Е. (309[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "Корпус 3",
+        "room": "110",
+        "subgroup": "",
+        "source_block": "r23c3",
+        "raw": "(ДОЦ) Основы российской государственности\n\nГлушков А.В. (110[3])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Профориентационный семинар",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T028",
+        "teacher": "Плаксин М.А.",
+        "teacher_codes": [
+          "SRC-T028"
+        ],
+        "teachers": [
+          "Плаксин М.А."
+        ],
+        "building": "Корпус 2",
+        "room": "316",
+        "subgroup": "",
+        "source_block": "r11c4",
+        "raw": "Профориентационный семинар\n\nПлаксин М.А. (316[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "311",
+        "subgroup": "",
+        "source_block": "r12c5",
+        "raw": "Алгебра\n\nМорозов Е.А. (311[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Практикум по основам разработки тех. документации",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T014",
+        "teacher": "Карнаухова Е.А.",
+        "teacher_codes": [
+          "SRC-T014"
+        ],
+        "teachers": [
+          "Карнаухова Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "101",
+        "subgroup": "8",
+        "source_block": "r19c6",
+        "raw": "Практикум по основам разработки тех. документации\n\nКарнаухова Е.А. (101[2], 8)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T004",
+        "teacher": "Викентьева О.Л.",
+        "teacher_codes": [
+          "SRC-T004"
+        ],
+        "teachers": [
+          "Викентьева О.Л."
+        ],
+        "building": "Корпус 2",
+        "room": "211",
+        "subgroup": "7",
+        "source_block": "r19c6",
+        "raw": "Программирование\n\nВикентьева О.Л. (211[2], 7)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "Философия",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T031",
+        "teacher": "Прозументик К.В.",
+        "teacher_codes": [
+          "SRC-T031"
+        ],
+        "teachers": [
+          "Прозументик К.В."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "",
+        "source_block": "r30c12",
+        "raw": "Философия\n\nПрозументик К.В. (122[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 1,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "История государства и права  заруб.стран",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T008",
+        "teacher": "Дерябина Е.С.",
+        "teacher_codes": [
+          "SRC-T008"
+        ],
+        "teachers": [
+          "Дерябина Е.С."
+        ],
+        "building": "Корпус 2",
+        "room": "318",
+        "subgroup": "",
+        "source_block": "r37c13",
+        "raw": "История государства и права  заруб.стран\n\nДерябина Е.С. (318[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ.курс вт. яз (китайский)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T001",
+        "teacher": "Альметова С.П.",
+        "teacher_codes": [
+          "SRC-T001"
+        ],
+        "teachers": [
+          "Альметова С.П."
+        ],
+        "building": "Корпус 2",
+        "room": "305",
+        "subgroup": "2",
+        "source_block": "r12c14",
+        "raw": "Практ.курс вт. яз (китайский)\n\nАльметова  С.П. (305[2], 2)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ.курс вт. яз (немецкий)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T024",
+        "teacher": "Мощанская Т.В.",
+        "teacher_codes": [
+          "SRC-T024"
+        ],
+        "teachers": [
+          "Мощанская Т.В."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "1",
+        "source_block": "r12c14",
+        "raw": "Практ.курс вт. яз (немецкий)\n\nМощанская Т.В. (122[2], 1)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "317",
+        "subgroup": "",
+        "source_block": "r6c15",
+        "raw": "(ДОЦ) Основы российской государственности\n\nИсмакаева И.Д. (317[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T034",
+        "teacher": "Сахипова М.С.",
+        "teacher_codes": [
+          "SRC-T034"
+        ],
+        "teachers": [
+          "Сахипова М.С."
+        ],
+        "building": "Корпус 2",
+        "room": "101",
+        "subgroup": "2",
+        "source_block": "r29c7",
+        "raw": "Цифровая грамотность\n\nСахипова  М.С. (101[2], 2)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "306",
+        "subgroup": "",
+        "source_block": "r26c8",
+        "raw": "Линейная алгебра\n\nЕремеева  Ю.Д. (306[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "Корпус 2",
+        "room": "311",
+        "subgroup": "",
+        "source_block": "r25c9",
+        "raw": "(ДОЦ) Основы российской государственности\n\nГлушков А.В. (311[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T015",
+        "teacher": "Карпович М.В.",
+        "teacher_codes": [
+          "SRC-T015"
+        ],
+        "teachers": [
+          "Карпович М.В."
+        ],
+        "building": "Корпус 2",
+        "room": "210",
+        "subgroup": "7",
+        "source_block": "r38c10",
+        "raw": "Цифровая грамотность\n\nКарпович  М.В. (210[2], 7)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Микроэкономика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T043",
+        "teacher": "Черткова А.В.",
+        "teacher_codes": [
+          "SRC-T043"
+        ],
+        "teachers": [
+          "Черткова А.В."
+        ],
+        "building": "Корпус 1",
+        "room": "403",
+        "subgroup": "",
+        "source_block": "r12c11",
+        "raw": "Микроэкономика\n\nЧерткова  А.В. (403[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Дискретная математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T021",
+        "teacher": "Морозенко В.В.",
+        "teacher_codes": [
+          "SRC-T021"
+        ],
+        "teachers": [
+          "Морозенко В.В."
+        ],
+        "building": "Корпус 1",
+        "room": "307",
+        "subgroup": "",
+        "source_block": "r29c3",
+        "raw": "Дискретная математика \n\nМорозенко В.В. (307[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Практикум по основам разработки тех. документации",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T017",
+        "teacher": "Кушев В.О.",
+        "teacher_codes": [
+          "SRC-T017"
+        ],
+        "teachers": [
+          "Кушев В.О."
+        ],
+        "building": "Корпус 3",
+        "room": "511",
+        "subgroup": "4",
+        "source_block": "r23c4",
+        "raw": "Практикум по основам разработки тех. документации\n\nКушев В.О. (511[3], 4)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T030",
+        "teacher": "Попов Н.В.",
+        "teacher_codes": [
+          "SRC-T030"
+        ],
+        "teachers": [
+          "Попов Н.В."
+        ],
+        "building": "Корпус 3",
+        "room": "510",
+        "subgroup": "3",
+        "source_block": "r23c4",
+        "raw": "Программирование\n\nПопов  Н.В. (510[3], 3)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Профориентационный семинар",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T028",
+        "teacher": "Плаксин М.А.",
+        "teacher_codes": [
+          "SRC-T028"
+        ],
+        "teachers": [
+          "Плаксин М.А."
+        ],
+        "building": "Корпус 1",
+        "room": "405",
+        "subgroup": "",
+        "source_block": "r29c5",
+        "raw": "Профориентационный семинар\n\nПлаксин М.А. (405[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 3",
+        "room": "110",
+        "subgroup": "",
+        "source_block": "r25c6",
+        "raw": "Алгебра\n\nМорозов Е.А. (110[3])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 2,
+        "groups": [
+          "Ю-25-1",
+          "Ю-25-2"
+        ],
+        "subject": "Конституционное право",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T033",
+        "teacher": "Ромашов П.А.",
+        "teacher_codes": [
+          "SRC-T033"
+        ],
+        "teachers": [
+          "Ромашов П.А."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r26c12",
+        "raw": "Конституционное право\n\nРомашов П.А. (401[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r5c14",
+        "raw": "(ДОЦ) Основы российской государственности\n\nИсмакаева И.Д. (401[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Англ. яз (факультатив)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T036",
+        "teacher": "Смирнова Е.А., Антинескул О.Л.",
+        "teacher_codes": [
+          "SRC-T036",
+          "SRC-T002"
+        ],
+        "teachers": [
+          "Смирнова Е.А.",
+          "Антинескул О.Л."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r18c15",
+        "raw": "Англ. яз (факультатив)\n\nСмирнова Е.А. (305[2], 2)\nАнтинескул О.Л. (308[2], 3)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "МБ-25-1",
+          "МБ-25-2"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T029",
+        "teacher": "Плотникова Е.Г.",
+        "teacher_codes": [
+          "SRC-T029"
+        ],
+        "teachers": [
+          "Плотникова Е.Г."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r24c7",
+        "raw": "Математический анализ I\n\nПлотникова Е.Г. (115[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "МБ-25-3",
+          "МБ-25-4"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T018",
+        "teacher": "Логинова В.В.",
+        "teacher_codes": [
+          "SRC-T018"
+        ],
+        "teachers": [
+          "Логинова В.В."
+        ],
+        "building": "Корпус 1",
+        "room": "405",
+        "subgroup": "",
+        "source_block": "r12c9",
+        "raw": "Линейная алгебра\n\nЛогинова В.В. (405[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r29c11",
+        "raw": "Математика\n\nЕремеева  Ю.Д. (309[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "РИС-25-1",
+          "РИС-25-2"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T011",
+        "teacher": "Иванов А.П.",
+        "teacher_codes": [
+          "SRC-T011"
+        ],
+        "teachers": [
+          "Иванов А.П."
+        ],
+        "building": "Корпус 2",
+        "room": "220",
+        "subgroup": "",
+        "source_block": "r12c3",
+        "raw": "Алгебра\n\nИванов А.П. (220[2])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Практикум по основам разработки тех. документации",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T014",
+        "teacher": "Карнаухова Е.А.",
+        "teacher_codes": [
+          "SRC-T014"
+        ],
+        "teachers": [
+          "Карнаухова Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "210",
+        "subgroup": "7",
+        "source_block": "r11c6",
+        "raw": "Практикум по основам разработки тех. документации\n\nКарнаухова Е.А. (210[2], 7)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T004",
+        "teacher": "Викентьева О.Л.",
+        "teacher_codes": [
+          "SRC-T004"
+        ],
+        "teachers": [
+          "Викентьева О.Л."
+        ],
+        "building": "Корпус 2",
+        "room": "211",
+        "subgroup": "8",
+        "source_block": "r11c6",
+        "raw": "Программирование\n\nВикентьева О.Л. (211[2], 8)"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 3,
+        "groups": [
+          "Ю-25-1",
+          "Ю-25-2"
+        ],
+        "subject": "Теория государства и права",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T040",
+        "teacher": "Третьякова Е.С.",
+        "teacher_codes": [
+          "SRC-T040"
+        ],
+        "teachers": [
+          "Третьякова Е.С."
+        ],
+        "building": "Корпус 1",
+        "room": "407",
+        "subgroup": "",
+        "source_block": "r13c12",
+        "raw": "Теория государства и права\n\nТретьякова Е.С. (407[1])"
+      },
+      {
+        "date": "2025-09-01",
+        "period": 4,
+        "groups": [
+          "ИЯ-25-1",
+          "ИЯ-25-2"
+        ],
+        "subject": "Общий менеджмент (лекция)",
+        "lesson_type": "",
+        "teacher_code": "SRC-T038",
+        "teacher": "Сокерина А.В.",
+        "teacher_codes": [
+          "SRC-T038"
+        ],
+        "teachers": [
+          "Сокерина А.В."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r7c14",
+        "raw": "Общий менеджмент (лекция)\n\nСокерина А.В. (401[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ.курс вт. яз (китайский)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T001",
+        "teacher": "Альметова С.П.",
+        "teacher_codes": [
+          "SRC-T001"
+        ],
+        "teachers": [
+          "Альметова С.П."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "1",
+        "source_block": "r37c14",
+        "raw": "Практ.курс вт. яз (китайский)\n\nАльметова  С.П. (122[2], 1)"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "315",
+        "subgroup": "",
+        "source_block": "r25c15",
+        "raw": "(ДОЦ) Основы российской государственности\n\nИсмакаева И.Д. (315[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T034",
+        "teacher": "Сахипова М.С.",
+        "teacher_codes": [
+          "SRC-T034"
+        ],
+        "teachers": [
+          "Сахипова М.С."
+        ],
+        "building": "Корпус 2",
+        "room": "101",
+        "subgroup": "1",
+        "source_block": "r37c7",
+        "raw": "Цифровая грамотность\n\nСахипова  М.С. (101[2], 1)"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "220",
+        "subgroup": "",
+        "source_block": "r31c8",
+        "raw": "Линейная алгебра\n\nЕремеева  Ю.Д. (220[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T025",
+        "teacher": "Налескина Д.О., Карнаухова Е.А.",
+        "teacher_codes": [
+          "SRC-T025",
+          "SRC-T014"
+        ],
+        "teachers": [
+          "Налескина Д.О.",
+          "Карнаухова Е.А."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r31c9",
+        "raw": "Цифровая грамотность\n\nНалескина Д.О. (210[2], 5)\nКарнаухова Е.А. (101[2], 6)"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T018",
+        "teacher": "Логинова В.В.",
+        "teacher_codes": [
+          "SRC-T018"
+        ],
+        "teachers": [
+          "Логинова В.В."
+        ],
+        "building": "Корпус 2",
+        "room": "316",
+        "subgroup": "",
+        "source_block": "r31c10",
+        "raw": "Линейная алгебра\n\nЛогинова В.В. (316[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r15c11",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Профориентационный семинар",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T028",
+        "teacher": "Плаксин М.А.",
+        "teacher_codes": [
+          "SRC-T028"
+        ],
+        "teachers": [
+          "Плаксин М.А."
+        ],
+        "building": "Корпус 1",
+        "room": "307",
+        "subgroup": "",
+        "source_block": "r30c3",
+        "raw": "Профориентационный семинар\n\nПлаксин М.А. (307[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 1",
+        "room": "407",
+        "subgroup": "",
+        "source_block": "r29c4",
+        "raw": "Алгебра\n\nМорозов Е.А. (407[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Дискретная математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T007",
+        "teacher": "Городилов А.Ю.",
+        "teacher_codes": [
+          "SRC-T007"
+        ],
+        "teachers": [
+          "Городилов А.Ю."
+        ],
+        "building": "Корпус 1",
+        "room": "405",
+        "subgroup": "",
+        "source_block": "r30c5",
+        "raw": "Дискретная математика \n\nГородилов А.Ю. (405[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T031",
+        "teacher": "Прозументик К.В.",
+        "teacher_codes": [
+          "SRC-T031"
+        ],
+        "teachers": [
+          "Прозументик К.В."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r32c6",
+        "raw": "(ДОЦ) Основы российской государственности\n\nПрозументик К.В. (401[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "Теория государства и права",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T003",
+        "teacher": "Атаманюк Я.Д.",
+        "teacher_codes": [
+          "SRC-T003"
+        ],
+        "teachers": [
+          "Атаманюк Я.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "403",
+        "subgroup": "",
+        "source_block": "r21c12",
+        "raw": "Теория государства и права\n\nАтаманюк  Я.Д. (403[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 1,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T044",
+        "teacher": "Шабалин В.В.",
+        "teacher_codes": [
+          "SRC-T044"
+        ],
+        "teachers": [
+          "Шабалин В.В."
+        ],
+        "building": "Корпус 1",
+        "room": "315",
+        "subgroup": "",
+        "source_block": "r10c13",
+        "raw": "(ДОЦ) История России\n\nШабалин В.В. (315[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "История и культура Великобритании (семинар)",
+        "lesson_type": "",
+        "teacher_code": "SRC-T039",
+        "teacher": "Тарасова Н.С.",
+        "teacher_codes": [
+          "SRC-T039"
+        ],
+        "teachers": [
+          "Тарасова Н.С."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r24c14",
+        "raw": "История и культура Великобритании (семинар)\n\nТарасова Н.С. (309[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "Корпус 1",
+        "room": "317",
+        "subgroup": "",
+        "source_block": "r5c15",
+        "raw": "(ДОЦ) История России\n\nГлушков А.В. (317[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "МБ-25-1",
+          "МБ-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r33c7",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "МБ-25-3",
+          "МБ-25-4"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T010",
+        "teacher": "Закирова Г.А.",
+        "teacher_codes": [
+          "SRC-T010"
+        ],
+        "teachers": [
+          "Закирова Г.А."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r29c9",
+        "raw": "Математический анализ I\n\nЗакирова Г.А. (115[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Микроэконометрика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T043",
+        "teacher": "Черткова А.В.",
+        "teacher_codes": [
+          "SRC-T043"
+        ],
+        "teachers": [
+          "Черткова А.В."
+        ],
+        "building": "Корпус 1",
+        "room": "403",
+        "subgroup": "",
+        "source_block": "r19c11",
+        "raw": "Микроэконометрика\n\nЧерткова  А.В. (403[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "220",
+        "subgroup": "",
+        "source_block": "r11c3",
+        "raw": "(ДОЦ) История России\n\nИсмакаева И.Д. (220[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Профориентационный семинар",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T028",
+        "teacher": "Плаксин М.А.",
+        "teacher_codes": [
+          "SRC-T028"
+        ],
+        "teachers": [
+          "Плаксин М.А."
+        ],
+        "building": "Корпус 1",
+        "room": "407",
+        "subgroup": "",
+        "source_block": "r28c4",
+        "raw": "Профориентационный семинар\n\nПлаксин М.А. (407[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "РИС-25-3",
+          "РИС-25-4"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T011",
+        "teacher": "Иванов А.П.",
+        "teacher_codes": [
+          "SRC-T011"
+        ],
+        "teachers": [
+          "Иванов А.П."
+        ],
+        "building": "Корпус 2",
+        "room": "124",
+        "subgroup": "",
+        "source_block": "r21c5",
+        "raw": "Алгебра\n\nИванов А.П. (124[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 2,
+        "groups": [
+          "Ю-25-1",
+          "Ю-25-2"
+        ],
+        "subject": "История государства и права  заруб.стран",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T008",
+        "teacher": "Дерябина Е.С.",
+        "teacher_codes": [
+          "SRC-T008"
+        ],
+        "teachers": [
+          "Дерябина Е.С."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r23c12",
+        "raw": "История государства и права  заруб.стран\n\nДерябина Е.С. (401[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r6c14",
+        "raw": "(ДОЦ) История России\n\nГлушков А.В. (401[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T023",
+        "teacher": "Морозова И.С., Войшко О.О.",
+        "teacher_codes": [
+          "SRC-T023",
+          "SRC-T005"
+        ],
+        "teachers": [
+          "Морозова И.С.",
+          "Войшко О.О."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r30c15",
+        "raw": "Практ. курс англ.языка\n\nМорозова И.С. (305[2], 2)\nВойшко О.О. (308[2], 3)"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 3,
+        "groups": [
+          "МБ-25-1",
+          "МБ-25-2"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r19c7",
+        "raw": "Линейная алгебра\n\nМорозов Е.А. (115[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 3,
+        "groups": [
+          "МБ-25-3",
+          "МБ-25-4"
+        ],
+        "subject": "Микроэкономика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T043",
+        "teacher": "Черткова А.В.",
+        "teacher_codes": [
+          "SRC-T043"
+        ],
+        "teachers": [
+          "Черткова А.В."
+        ],
+        "building": "Корпус 1",
+        "room": "405",
+        "subgroup": "",
+        "source_block": "r11c9",
+        "raw": "Микроэкономика\n\nЧерткова  А.В. (405[1])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 3,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "301",
+        "subgroup": "2",
+        "source_block": "r39c11",
+        "raw": "Цифровая грамотность\n\nИсмакаева И.Д. (301[1], 2)"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 3,
+        "groups": [
+          "РИС-25-1",
+          "РИС-25-2"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T011",
+        "teacher": "Иванов А.П.",
+        "teacher_codes": [
+          "SRC-T011"
+        ],
+        "teachers": [
+          "Иванов А.П."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r20c3",
+        "raw": "Алгебра\n\nИванов А.П. (309[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 3,
+        "groups": [
+          "РИС-25-3",
+          "РИС-25-4"
+        ],
+        "subject": "Дискретная математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T007",
+        "teacher": "Городилов А.Ю.",
+        "teacher_codes": [
+          "SRC-T007"
+        ],
+        "teachers": [
+          "Городилов А.Ю."
+        ],
+        "building": "Корпус 2",
+        "room": "124",
+        "subgroup": "",
+        "source_block": "r20c5",
+        "raw": "Дискретная математика \n\nГородилов А.Ю. (124[2])"
+      },
+      {
+        "date": "2025-09-02",
+        "period": 3,
+        "groups": [
+          "Ю-25-1",
+          "Ю-25-2"
+        ],
+        "subject": "Теория государства и права",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T040",
+        "teacher": "Третьякова Е.С.",
+        "teacher_codes": [
+          "SRC-T040"
+        ],
+        "teachers": [
+          "Третьякова Е.С."
+        ],
+        "building": "Корпус 1",
+        "room": "407",
+        "subgroup": "",
+        "source_block": "r12c12",
+        "raw": "Теория государства и права\n\nТретьякова Е.С. (407[1])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T037",
+        "teacher": "Смольянина Е.А., Войшко О.О.",
+        "teacher_codes": [
+          "SRC-T037",
+          "SRC-T005"
+        ],
+        "teachers": [
+          "Смольянина Е.А.",
+          "Войшко О.О."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r29c14",
+        "raw": "Практ. курс англ.языка\n\nСмольянина Е.А. (307[2], 1)\nВойшко О.О. (308[2], 3)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Англ. яз (факультатив)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T036",
+        "teacher": "Смирнова Е.А., Антинескул О.Л.",
+        "teacher_codes": [
+          "SRC-T036",
+          "SRC-T002"
+        ],
+        "teachers": [
+          "Смирнова Е.А.",
+          "Антинескул О.Л."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r17c15",
+        "raw": "Англ. яз (факультатив)\n\nСмирнова Е.А. (305[2], 2)\nАнтинескул О.Л. (308[2], 3)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T034",
+        "teacher": "Сахипова М.С.",
+        "teacher_codes": [
+          "SRC-T034"
+        ],
+        "teachers": [
+          "Сахипова М.С."
+        ],
+        "building": "Корпус 2",
+        "room": "101",
+        "subgroup": "1",
+        "source_block": "r38c7",
+        "raw": "Цифровая грамотность\n\nСахипова  М.С. (101[2], 1)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Психология",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T041",
+        "teacher": "Федотова В.А.",
+        "teacher_codes": [
+          "SRC-T041"
+        ],
+        "teachers": [
+          "Федотова В.А."
+        ],
+        "building": "Корпус 2",
+        "room": "311",
+        "subgroup": "",
+        "source_block": "r29c8",
+        "raw": "Психология\n\nФедотова  В.А. (311[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "Корпус 1",
+        "room": "405",
+        "subgroup": "",
+        "source_block": "r14c9",
+        "raw": "(ДОЦ) Основы российской государственности\n\nГлушков А.В. (405[1])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r37c10",
+        "raw": "Математический анализ I\n\nЕремеева  Ю.Д. (309[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "301",
+        "subgroup": "2",
+        "source_block": "r38c11",
+        "raw": "Цифровая грамотность\n\nИсмакаева И.Д. (301[1], 2)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 1",
+        "room": "307",
+        "subgroup": "",
+        "source_block": "r28c3",
+        "raw": "Алгебра\n\nМорозов Е.А. (307[1])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Практикум по основам разработки тех. документации",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T017",
+        "teacher": "Кушев В.О.",
+        "teacher_codes": [
+          "SRC-T017"
+        ],
+        "teachers": [
+          "Кушев В.О."
+        ],
+        "building": "Корпус 3",
+        "room": "511",
+        "subgroup": "3",
+        "source_block": "r24c4",
+        "raw": "Практикум по основам разработки тех. документации\n\nКушев В.О. (511[3], 3)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T030",
+        "teacher": "Попов Н.В.",
+        "teacher_codes": [
+          "SRC-T030"
+        ],
+        "teachers": [
+          "Попов Н.В."
+        ],
+        "building": "Корпус 3",
+        "room": "510",
+        "subgroup": "4",
+        "source_block": "r24c4",
+        "raw": "Программирование\n\nПопов  Н.В. (510[3], 4)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Профориентационный семинар",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T028",
+        "teacher": "Плаксин М.А.",
+        "teacher_codes": [
+          "SRC-T028"
+        ],
+        "teachers": [
+          "Плаксин М.А."
+        ],
+        "building": "Корпус 2",
+        "room": "312",
+        "subgroup": "",
+        "source_block": "r14c5",
+        "raw": "Профориентационный семинар\n\nПлаксин М.А. (312[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T031",
+        "teacher": "Прозументик К.В.",
+        "teacher_codes": [
+          "SRC-T031"
+        ],
+        "teachers": [
+          "Прозументик К.В."
+        ],
+        "building": "Корпус 3",
+        "room": "110",
+        "subgroup": "",
+        "source_block": "r26c6",
+        "raw": "(ДОЦ) Основы российской государственности\n\nПрозументик К.В. (110[3])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "Конституционное право",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T033",
+        "teacher": "Ромашов П.А.",
+        "teacher_codes": [
+          "SRC-T033"
+        ],
+        "teachers": [
+          "Ромашов П.А."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "",
+        "source_block": "r28c12",
+        "raw": "Конституционное право\n\nРомашов П.А. (122[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 1,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "Теория государства и права",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T003",
+        "teacher": "Атаманюк Я.Д.",
+        "teacher_codes": [
+          "SRC-T003"
+        ],
+        "teachers": [
+          "Атаманюк Я.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "318",
+        "subgroup": "",
+        "source_block": "r28c13",
+        "raw": "Теория государства и права\n\nАтаманюк  Я.Д. (318[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ.курс вт. яз (китайский)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T001",
+        "teacher": "Альметова С.П.",
+        "teacher_codes": [
+          "SRC-T001"
+        ],
+        "teachers": [
+          "Альметова С.П."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "1",
+        "source_block": "r36c14",
+        "raw": "Практ.курс вт. яз (китайский)\n\nАльметова  С.П. (122[2], 1)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Риторика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T027",
+        "teacher": "Пантелеева Л.М.",
+        "teacher_codes": [
+          "SRC-T027"
+        ],
+        "teachers": [
+          "Пантелеева Л.М."
+        ],
+        "building": "Корпус 2",
+        "room": "124",
+        "subgroup": "",
+        "source_block": "r11c15",
+        "raw": "Риторика\n\nПантелеева Л.М. (124[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "Корпус 1",
+        "room": "317",
+        "subgroup": "",
+        "source_block": "r14c7",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (317[1])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T034",
+        "teacher": "Сахипова М.С.",
+        "teacher_codes": [
+          "SRC-T034"
+        ],
+        "teachers": [
+          "Сахипова М.С."
+        ],
+        "building": "Корпус 2",
+        "room": "210",
+        "subgroup": "3",
+        "source_block": "r21c8",
+        "raw": "Цифровая грамотность\n\nСахипова  М.С. (210[2], 3)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "Микроэкономика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T043",
+        "teacher": "Черткова А.В.",
+        "teacher_codes": [
+          "SRC-T043"
+        ],
+        "teachers": [
+          "Черткова А.В."
+        ],
+        "building": "Корпус 2",
+        "room": "311",
+        "subgroup": "",
+        "source_block": "r23c9",
+        "raw": "Микроэкономика\n\nЧерткова  А.В. (311[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "315",
+        "subgroup": "",
+        "source_block": "r20c10",
+        "raw": "Математический анализ I\n\nЕремеева  Ю.Д. (315[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "ПС \"\"Креативное проектирование\"",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T035",
+        "teacher": "Слепак Е.В.",
+        "teacher_codes": [
+          "SRC-T035"
+        ],
+        "teachers": [
+          "Слепак Е.В."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r27c11",
+        "raw": "ПС \"\"Креативное проектирование\" \n\nСлепак Е.В. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "РИС-25-1",
+          "РИС-25-2"
+        ],
+        "subject": "Дискретная математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T021",
+        "teacher": "Морозенко В.В.",
+        "teacher_codes": [
+          "SRC-T021"
+        ],
+        "teachers": [
+          "Морозенко В.В."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r19c3",
+        "raw": "Дискретная математика \n\nМорозенко В.В. (309[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "РИС-25-3",
+          "РИС-25-4"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r16c5",
+        "raw": "(ДОЦ) Основы российской государственности\n\nГлушков А.В. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "История государства и права  заруб.стран",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T008",
+        "teacher": "Дерябина Е.С.",
+        "teacher_codes": [
+          "SRC-T008"
+        ],
+        "teachers": [
+          "Дерябина Е.С."
+        ],
+        "building": "Корпус 1",
+        "room": "307",
+        "subgroup": "",
+        "source_block": "r10c12",
+        "raw": "История государства и права  заруб.стран\n\nДерябина Е.С. (307[1])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 2,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "Философия",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T031",
+        "teacher": "Прозументик К.В.",
+        "teacher_codes": [
+          "SRC-T031"
+        ],
+        "teachers": [
+          "Прозументик К.В."
+        ],
+        "building": "Корпус 2",
+        "room": "318",
+        "subgroup": "",
+        "source_block": "r29c13",
+        "raw": "Философия\n\nПрозументик К.В. (318[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-1",
+          "ИЯ-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r32c14",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 3,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "306",
+        "subgroup": "",
+        "source_block": "r30c7",
+        "raw": "Математический анализ I\n\nЕремеева  Ю.Д. (306[2])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 3,
+        "groups": [
+          "МБ-25-3",
+          "МБ-25-4"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T018",
+        "teacher": "Логинова В.В.",
+        "teacher_codes": [
+          "SRC-T018"
+        ],
+        "teachers": [
+          "Логинова В.В."
+        ],
+        "building": "Корпус 1",
+        "room": "405",
+        "subgroup": "",
+        "source_block": "r13c9",
+        "raw": "Линейная алгебра\n\nЛогинова В.В. (405[1])"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 3,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "301",
+        "subgroup": "1",
+        "source_block": "r20c11",
+        "raw": "Цифровая грамотность\n\nИсмакаева И.Д. (301[1], 1)"
+      },
+      {
+        "date": "2025-09-03",
+        "period": 3,
+        "groups": [
+          "Ю-25-1",
+          "Ю-25-2"
+        ],
+        "subject": "История государства и права  заруб.стран",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T008",
+        "teacher": "Дерябина Е.С.",
+        "teacher_codes": [
+          "SRC-T008"
+        ],
+        "teachers": [
+          "Дерябина Е.С."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r24c12",
+        "raw": "История государства и права  заруб.стран\n\nДерябина Е.С. (401[1])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Риторика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T027",
+        "teacher": "Пантелеева Л.М.",
+        "teacher_codes": [
+          "SRC-T027"
+        ],
+        "teachers": [
+          "Пантелеева Л.М."
+        ],
+        "building": "Корпус 2",
+        "room": "124",
+        "subgroup": "",
+        "source_block": "r11c14",
+        "raw": "Риторика\n\nПантелеева Л.М. (124[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ.курс вт. яз (китайский)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T001",
+        "teacher": "Альметова С.П.",
+        "teacher_codes": [
+          "SRC-T001"
+        ],
+        "teachers": [
+          "Альметова С.П."
+        ],
+        "building": "Корпус 2",
+        "room": "305",
+        "subgroup": "2",
+        "source_block": "r13c15",
+        "raw": "Практ.курс вт. яз (китайский)\n\nАльметова  С.П. (305[2], 2)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ.курс вт. яз (немецкий)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T024",
+        "teacher": "Мощанская Т.В.",
+        "teacher_codes": [
+          "SRC-T024"
+        ],
+        "teachers": [
+          "Мощанская Т.В."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "1",
+        "source_block": "r13c15",
+        "raw": "Практ.курс вт. яз (немецкий)\n\nМощанская Т.В. (122[2], 1)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "317",
+        "subgroup": "",
+        "source_block": "r13c7",
+        "raw": "Линейная алгебра\n\nЕремеева  Ю.Д. (317[1])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r39c8",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (309[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T025",
+        "teacher": "Налескина Д.О., Карнаухова Е.А.",
+        "teacher_codes": [
+          "SRC-T025",
+          "SRC-T014"
+        ],
+        "teachers": [
+          "Налескина Д.О.",
+          "Карнаухова Е.А."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r21c9",
+        "raw": "Цифровая грамотность\n\nНалескина Д.О. (101[2], 5)\nКарнаухова Е.А. (211[2], 6)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "Корпус 2",
+        "room": "316",
+        "subgroup": "",
+        "source_block": "r26c10",
+        "raw": "(ДОЦ) Основы российской государственности\n\nГлушков А.В. (316[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T029",
+        "teacher": "Плотникова Е.Г.",
+        "teacher_codes": [
+          "SRC-T029"
+        ],
+        "teachers": [
+          "Плотникова Е.Г."
+        ],
+        "building": "Корпус 1",
+        "room": "403",
+        "subgroup": "",
+        "source_block": "r10c11",
+        "raw": "Математика\n\nПлотникова Е.Г. (403[1])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Практикум по основам разработки тех. документации",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T017",
+        "teacher": "Кушев В.О.",
+        "teacher_codes": [
+          "SRC-T017"
+        ],
+        "teachers": [
+          "Кушев В.О."
+        ],
+        "building": "Корпус 3",
+        "room": "510",
+        "subgroup": "2",
+        "source_block": "r26c3",
+        "raw": "Практикум по основам разработки тех. документации\n\nКушев В.О. (510[3], 2)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T019",
+        "teacher": "Марквирер В.Д.",
+        "teacher_codes": [
+          "SRC-T019"
+        ],
+        "teachers": [
+          "Марквирер В.Д."
+        ],
+        "building": "Корпус 3",
+        "room": "511",
+        "subgroup": "1",
+        "source_block": "r26c3",
+        "raw": "Программирование\n\nМарквирер В.Д. (511[3], 1)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Дискретная математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T021",
+        "teacher": "Морозенко В.В.",
+        "teacher_codes": [
+          "SRC-T021"
+        ],
+        "teachers": [
+          "Морозенко В.В."
+        ],
+        "building": "Корпус 1",
+        "room": "407",
+        "subgroup": "",
+        "source_block": "r30c4",
+        "raw": "Дискретная математика \n\nМорозенко В.В. (407[1])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "312",
+        "subgroup": "",
+        "source_block": "r19c5",
+        "raw": "(ДОЦ) История России\n\nИсмакаева И.Д. (312[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r30c6",
+        "raw": "Алгебра\n\nМорозов Е.А. (401[1])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "История государства и права  заруб.стран",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T008",
+        "teacher": "Дерябина Е.С.",
+        "teacher_codes": [
+          "SRC-T008"
+        ],
+        "teachers": [
+          "Дерябина Е.С."
+        ],
+        "building": "Корпус 2",
+        "room": "320",
+        "subgroup": "",
+        "source_block": "r38c12",
+        "raw": "История государства и права  заруб.стран\n\nДерябина Е.С. (320[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 1,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "Конституционное право",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T033",
+        "teacher": "Ромашов П.А.",
+        "teacher_codes": [
+          "SRC-T033"
+        ],
+        "teachers": [
+          "Ромашов П.А."
+        ],
+        "building": "Корпус 2",
+        "room": "318",
+        "subgroup": "",
+        "source_block": "r31c13",
+        "raw": "Конституционное право\n\nРомашов П.А. (318[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Англ. яз (факультатив)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T002",
+        "teacher": "Антинескул О.Л.",
+        "teacher_codes": [
+          "SRC-T002"
+        ],
+        "teachers": [
+          "Антинескул О.Л."
+        ],
+        "building": "Корпус 2",
+        "room": "308",
+        "subgroup": "3",
+        "source_block": "r17c14",
+        "raw": "Англ. яз (факультатив)\n\nАнтинескул О.Л. (308[2], 3)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T037",
+        "teacher": "Смольянина Е.А.",
+        "teacher_codes": [
+          "SRC-T037"
+        ],
+        "teachers": [
+          "Смольянина Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "307",
+        "subgroup": "1",
+        "source_block": "r17c14",
+        "raw": "Практ. курс англ.языка\n\nСмольянина Е.А. (307[2], 1)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ.курс вт. яз (китайский)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T001",
+        "teacher": "Альметова С.П.",
+        "teacher_codes": [
+          "SRC-T001"
+        ],
+        "teachers": [
+          "Альметова С.П."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "1",
+        "source_block": "r37c15",
+        "raw": "Практ.курс вт. яз (китайский)\n\nАльметова  С.П. (122[2], 1)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Психология",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T041",
+        "teacher": "Федотова В.А.",
+        "teacher_codes": [
+          "SRC-T041"
+        ],
+        "teachers": [
+          "Федотова В.А."
+        ],
+        "building": "Корпус 2",
+        "room": "306",
+        "subgroup": "",
+        "source_block": "r28c7",
+        "raw": "Психология\n\nФедотова  В.А. (306[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T034",
+        "teacher": "Сахипова М.С., Налескина Д.О.",
+        "teacher_codes": [
+          "SRC-T034",
+          "SRC-T025"
+        ],
+        "teachers": [
+          "Сахипова М.С.",
+          "Налескина Д.О."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r30c8",
+        "raw": "Цифровая грамотность\n\nСахипова  М.С. (101[2], 3)\nНалескина Д.О. (211[2], 4)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "311",
+        "subgroup": "",
+        "source_block": "r24c9",
+        "raw": "Математический анализ I\n\nЕремеева  Ю.Д. (311[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T015",
+        "teacher": "Карпович М.В.",
+        "teacher_codes": [
+          "SRC-T015"
+        ],
+        "teachers": [
+          "Карпович М.В."
+        ],
+        "building": "Корпус 2",
+        "room": "210",
+        "subgroup": "8",
+        "source_block": "r30c10",
+        "raw": "Цифровая грамотность\n\nКарпович  М.В. (210[2], 8)"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Креативные индустрии: направления, тенденции, технологии",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T026",
+        "teacher": "Ощепков О.Е.",
+        "teacher_codes": [
+          "SRC-T026"
+        ],
+        "teachers": [
+          "Ощепков О.Е."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r31c11",
+        "raw": "Креативные индустрии: направления, тенденции, технологии\n\nОщепков  О.Е. (309[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "РИС-25-1",
+          "РИС-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r15c3",
+        "raw": "(ДОЦ) Основы российской государственности\n\nГлушков А.В. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T031",
+        "teacher": "Прозументик К.В.",
+        "teacher_codes": [
+          "SRC-T031"
+        ],
+        "teachers": [
+          "Прозументик К.В."
+        ],
+        "building": "Корпус 1",
+        "room": "405",
+        "subgroup": "",
+        "source_block": "r31c5",
+        "raw": "(ДОЦ) Основы российской государственности\n\nПрозументик К.В. (405[1])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Профориентационный семинар",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T028",
+        "teacher": "Плаксин М.А.",
+        "teacher_codes": [
+          "SRC-T028"
+        ],
+        "teachers": [
+          "Плаксин М.А."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r31c6",
+        "raw": "Профориентационный семинар\n\nПлаксин М.А. (401[1])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "Теория государства и права",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T003",
+        "teacher": "Атаманюк Я.Д.",
+        "teacher_codes": [
+          "SRC-T003"
+        ],
+        "teachers": [
+          "Атаманюк Я.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "403",
+        "subgroup": "",
+        "source_block": "r22c12",
+        "raw": "Теория государства и права\n\nАтаманюк  Я.Д. (403[1])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 2,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "Корпус 2",
+        "room": "318",
+        "subgroup": "",
+        "source_block": "r38c13",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (318[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-1",
+          "ИЯ-25-2"
+        ],
+        "subject": "История и культура Великобритании (лекция)",
+        "lesson_type": "",
+        "teacher_code": "SRC-T039",
+        "teacher": "Тарасова Н.С.",
+        "teacher_codes": [
+          "SRC-T039"
+        ],
+        "teachers": [
+          "Тарасова Н.С."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r23c14",
+        "raw": "История и культура Великобритании (лекция)\n\nТарасова Н.С. (309[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 3,
+        "groups": [
+          "МБ-25-1",
+          "МБ-25-2"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r20c7",
+        "raw": "Линейная алгебра\n\nМорозов Е.А. (115[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 3,
+        "groups": [
+          "МБ-25-3",
+          "МБ-25-4"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r34c9",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 3,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T031",
+        "teacher": "Прозументик К.В.",
+        "teacher_codes": [
+          "SRC-T031"
+        ],
+        "teachers": [
+          "Прозументик К.В."
+        ],
+        "building": "Корпус 2",
+        "room": "312",
+        "subgroup": "",
+        "source_block": "r23c11",
+        "raw": "(ДОЦ) История России\n\nПрозументик К.В. (312[2])"
+      },
+      {
+        "date": "2025-09-04",
+        "period": 3,
+        "groups": [
+          "Ю-25-1",
+          "Ю-25-2"
+        ],
+        "subject": "Конституционное право",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T033",
+        "teacher": "Ромашов П.А.",
+        "teacher_codes": [
+          "SRC-T033"
+        ],
+        "teachers": [
+          "Ромашов П.А."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r25c12",
+        "raw": "Конституционное право\n\nРомашов П.А. (401[1])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Англ. яз (факультатив)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T002",
+        "teacher": "Антинескул О.Л.",
+        "teacher_codes": [
+          "SRC-T002"
+        ],
+        "teachers": [
+          "Антинескул О.Л."
+        ],
+        "building": "Корпус 2",
+        "room": "307",
+        "subgroup": "1",
+        "source_block": "r19c14",
+        "raw": "Англ. яз (факультатив)\n\nАнтинескул О.Л. (307[2], 1)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T005",
+        "teacher": "Войшко О.О.",
+        "teacher_codes": [
+          "SRC-T005"
+        ],
+        "teachers": [
+          "Войшко О.О."
+        ],
+        "building": "Корпус 2",
+        "room": "306",
+        "subgroup": "3",
+        "source_block": "r19c14",
+        "raw": "Практ. курс англ.языка\n\nВойшко О.О. (306[2], 3)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "История и культура Великобритании (семинар)",
+        "lesson_type": "",
+        "teacher_code": "SRC-T039",
+        "teacher": "Тарасова Н.С.",
+        "teacher_codes": [
+          "SRC-T039"
+        ],
+        "teachers": [
+          "Тарасова Н.С."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r24c15",
+        "raw": "История и культура Великобритании (семинар)\n\nТарасова Н.С. (309[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "317",
+        "subgroup": "",
+        "source_block": "r12c7",
+        "raw": "Линейная алгебра\n\nЕремеева  Ю.Д. (317[1])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "Корпус 1",
+        "room": "307",
+        "subgroup": "",
+        "source_block": "r13c8",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (307[1])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "Психология",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T041",
+        "teacher": "Федотова В.А.",
+        "teacher_codes": [
+          "SRC-T041"
+        ],
+        "teachers": [
+          "Федотова В.А."
+        ],
+        "building": "Корпус 2",
+        "room": "305",
+        "subgroup": "",
+        "source_block": "r20c9",
+        "raw": "Психология\n\nФедотова  В.А. (305[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T015",
+        "teacher": "Карпович М.В.",
+        "teacher_codes": [
+          "SRC-T015"
+        ],
+        "teachers": [
+          "Карпович М.В."
+        ],
+        "building": "Корпус 2",
+        "room": "210",
+        "subgroup": "8",
+        "source_block": "r23c10",
+        "raw": "Цифровая грамотность\n\nКарпович  М.В. (210[2], 8)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "301",
+        "subgroup": "1",
+        "source_block": "r13c11",
+        "raw": "Цифровая грамотность\n\nИсмакаева И.Д. (301[1], 1)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "Корпус 3",
+        "room": "110",
+        "subgroup": "",
+        "source_block": "r24c3",
+        "raw": "(ДОЦ) Основы российской государственности\n\nГлушков А.В. (110[3])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T031",
+        "teacher": "Прозументик К.В.",
+        "teacher_codes": [
+          "SRC-T031"
+        ],
+        "teachers": [
+          "Прозументик К.В."
+        ],
+        "building": "Корпус 3",
+        "room": "102",
+        "subgroup": "",
+        "source_block": "r25c4",
+        "raw": "(ДОЦ) Основы российской государственности\n\nПрозументик К.В. (102[3])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "311",
+        "subgroup": "",
+        "source_block": "r11c5",
+        "raw": "Алгебра\n\nМорозов Е.А. (311[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Дискретная математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T007",
+        "teacher": "Городилов А.Ю.",
+        "teacher_codes": [
+          "SRC-T007"
+        ],
+        "teachers": [
+          "Городилов А.Ю."
+        ],
+        "building": "Корпус 1",
+        "room": "401",
+        "subgroup": "",
+        "source_block": "r29c6",
+        "raw": "Дискретная математика \n\nГородилов А.Ю. (401[1])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "Конституционное право",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T033",
+        "teacher": "Ромашов П.А.",
+        "teacher_codes": [
+          "SRC-T033"
+        ],
+        "teachers": [
+          "Ромашов П.А."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "",
+        "source_block": "r29c12",
+        "raw": "Конституционное право\n\nРомашов П.А. (122[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 1,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "История государства и права  заруб.стран",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T008",
+        "teacher": "Дерябина Е.С.",
+        "teacher_codes": [
+          "SRC-T008"
+        ],
+        "teachers": [
+          "Дерябина Е.С."
+        ],
+        "building": "Корпус 1",
+        "room": "315",
+        "subgroup": "",
+        "source_block": "r11c13",
+        "raw": "История государства и права  заруб.стран\n\nДерябина Е.С. (315[1])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ.курс вт. яз (китайский)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T001",
+        "teacher": "Альметова С.П.",
+        "teacher_codes": [
+          "SRC-T001"
+        ],
+        "teachers": [
+          "Альметова С.П."
+        ],
+        "building": "Корпус 2",
+        "room": "305",
+        "subgroup": "2",
+        "source_block": "r13c14",
+        "raw": "Практ.курс вт. яз (китайский)\n\nАльметова  С.П. (305[2], 2)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ.курс вт. яз (немецкий)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T024",
+        "teacher": "Мощанская Т.В.",
+        "teacher_codes": [
+          "SRC-T024"
+        ],
+        "teachers": [
+          "Мощанская Т.В."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "1",
+        "source_block": "r13c14",
+        "raw": "Практ.курс вт. яз (немецкий)\n\nМощанская Т.В. (122[2], 1)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T023",
+        "teacher": "Морозова И.С., Войшко О.О.",
+        "teacher_codes": [
+          "SRC-T023",
+          "SRC-T005"
+        ],
+        "teachers": [
+          "Морозова И.С.",
+          "Войшко О.О."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r19c15",
+        "raw": "Практ. курс англ.языка\n\nМорозова И.С. (311[2], 2)\nВойшко О.О. (306[2], 3)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Микроэкономика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T012",
+        "teacher": "Иванов Е.А.",
+        "teacher_codes": [
+          "SRC-T012"
+        ],
+        "teachers": [
+          "Иванов Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r26c7",
+        "raw": "Микроэкономика\n\nИванов  Е.А. (115[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r38c8",
+        "raw": "Математический анализ I\n\nЕремеева  Ю.Д. (309[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T015",
+        "teacher": "Карпович М.В.",
+        "teacher_codes": [
+          "SRC-T015"
+        ],
+        "teachers": [
+          "Карпович М.В."
+        ],
+        "building": "Корпус 2",
+        "room": "210",
+        "subgroup": "7",
+        "source_block": "r39c10",
+        "raw": "Цифровая грамотность\n\nКарпович  М.В. (210[2], 7)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T029",
+        "teacher": "Плотникова Е.Г.",
+        "teacher_codes": [
+          "SRC-T029"
+        ],
+        "teachers": [
+          "Плотникова Е.Г."
+        ],
+        "building": "Корпус 1",
+        "room": "403",
+        "subgroup": "",
+        "source_block": "r11c11",
+        "raw": "Математика\n\nПлотникова Е.Г. (403[1])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Профориентационный семинар",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T028",
+        "teacher": "Плаксин М.А.",
+        "teacher_codes": [
+          "SRC-T028"
+        ],
+        "teachers": [
+          "Плаксин М.А."
+        ],
+        "building": "Корпус 2",
+        "room": "311",
+        "subgroup": "",
+        "source_block": "r13c3",
+        "raw": "Профориентационный семинар\n\nПлаксин М.А. (311[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 3",
+        "room": "102",
+        "subgroup": "",
+        "source_block": "r26c4",
+        "raw": "(ДОЦ) История России\n\nИсмакаева И.Д. (102[3])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "РИС-25-3",
+          "РИС-25-4"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T011",
+        "teacher": "Иванов А.П.",
+        "teacher_codes": [
+          "SRC-T011"
+        ],
+        "teachers": [
+          "Иванов А.П."
+        ],
+        "building": "Корпус 2",
+        "room": "220",
+        "subgroup": "",
+        "source_block": "r13c5",
+        "raw": "Алгебра\n\nИванов А.П. (220[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T044",
+        "teacher": "Шабалин В.В.",
+        "teacher_codes": [
+          "SRC-T044"
+        ],
+        "teachers": [
+          "Шабалин В.В."
+        ],
+        "building": "Корпус 1",
+        "room": "307",
+        "subgroup": "",
+        "source_block": "r11c12",
+        "raw": "(ДОЦ) История России\n\nШабалин В.В. (307[1])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 2,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "Корпус 1",
+        "room": "317",
+        "subgroup": "",
+        "source_block": "r19c13",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (317[1])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Англ. яз (факультатив)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T002",
+        "teacher": "Антинескул О.Л.",
+        "teacher_codes": [
+          "SRC-T002"
+        ],
+        "teachers": [
+          "Антинескул О.Л."
+        ],
+        "building": "Корпус 2",
+        "room": "307",
+        "subgroup": "1",
+        "source_block": "r20c14",
+        "raw": "Англ. яз (факультатив)\n\nАнтинескул О.Л. (307[2], 1)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T005",
+        "teacher": "Войшко О.О.",
+        "teacher_codes": [
+          "SRC-T005"
+        ],
+        "teachers": [
+          "Войшко О.О."
+        ],
+        "building": "Корпус 2",
+        "room": "306",
+        "subgroup": "3",
+        "source_block": "r20c14",
+        "raw": "Практ. курс англ.языка\n\nВойшко О.О. (306[2], 3)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ.курс вт. яз (китайский)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T001",
+        "teacher": "Альметова С.П.",
+        "teacher_codes": [
+          "SRC-T001"
+        ],
+        "teachers": [
+          "Альметова С.П."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "1",
+        "source_block": "r36c15",
+        "raw": "Практ.курс вт. яз (китайский)\n\nАльметова  С.П. (122[2], 1)"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 3,
+        "groups": [
+          "МБ-25-1",
+          "МБ-25-2"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T029",
+        "teacher": "Плотникова Е.Г.",
+        "teacher_codes": [
+          "SRC-T029"
+        ],
+        "teachers": [
+          "Плотникова Е.Г."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r25c7",
+        "raw": "Математический анализ I\n\nПлотникова Е.Г. (115[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 3,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T018",
+        "teacher": "Логинова В.В.",
+        "teacher_codes": [
+          "SRC-T018"
+        ],
+        "teachers": [
+          "Логинова В.В."
+        ],
+        "building": "Корпус 2",
+        "room": "316",
+        "subgroup": "",
+        "source_block": "r25c10",
+        "raw": "Линейная алгебра\n\nЛогинова В.В. (316[2])"
+      },
+      {
+        "date": "2025-09-05",
+        "period": 3,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "301",
+        "subgroup": "1",
+        "source_block": "r21c11",
+        "raw": "Цифровая грамотность\n\nИсмакаева И.Д. (301[1], 1)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Англ. яз (факультатив)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T002",
+        "teacher": "Антинескул О.Л.",
+        "teacher_codes": [
+          "SRC-T002"
+        ],
+        "teachers": [
+          "Антинескул О.Л."
+        ],
+        "building": "Корпус 2",
+        "room": "308",
+        "subgroup": "3",
+        "source_block": "r18c14",
+        "raw": "Англ. яз (факультатив)\n\nАнтинескул О.Л. (308[2], 3)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T037",
+        "teacher": "Смольянина Е.А.",
+        "teacher_codes": [
+          "SRC-T037"
+        ],
+        "teachers": [
+          "Смольянина Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "307",
+        "subgroup": "1",
+        "source_block": "r18c14",
+        "raw": "Практ. курс англ.языка\n\nСмольянина Е.А. (307[2], 1)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Общий менеджмент (семинар)",
+        "lesson_type": "",
+        "teacher_code": "SRC-T038",
+        "teacher": "Сокерина А.В.",
+        "teacher_codes": [
+          "SRC-T038"
+        ],
+        "teachers": [
+          "Сокерина А.В."
+        ],
+        "building": "Корпус 2",
+        "room": "315",
+        "subgroup": "",
+        "source_block": "r26c15",
+        "raw": "Общий менеджмент (семинар)\n\nСокерина А.В. (315[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "320",
+        "subgroup": "",
+        "source_block": "r21c7",
+        "raw": "Математический анализ I\n\nЕремеева  Ю.Д. (320[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Микроэкономика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T032",
+        "teacher": "Роженцова Е.В.",
+        "teacher_codes": [
+          "SRC-T032"
+        ],
+        "teachers": [
+          "Роженцова Е.В."
+        ],
+        "building": "Корпус 1",
+        "room": "307",
+        "subgroup": "",
+        "source_block": "r12c8",
+        "raw": "Микроэкономика\n\nРоженцова Е.В. (307[1])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T018",
+        "teacher": "Логинова В.В.",
+        "teacher_codes": [
+          "SRC-T018"
+        ],
+        "teachers": [
+          "Логинова В.В."
+        ],
+        "building": "Корпус 2",
+        "room": "311",
+        "subgroup": "",
+        "source_block": "r26c9",
+        "raw": "Линейная алгебра\n\nЛогинова В.В. (311[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "Микроэкономика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T043",
+        "teacher": "Черткова А.В.",
+        "teacher_codes": [
+          "SRC-T043"
+        ],
+        "teachers": [
+          "Черткова А.В."
+        ],
+        "building": "Корпус 2",
+        "room": "316",
+        "subgroup": "",
+        "source_block": "r24c10",
+        "raw": "Микроэкономика\n\nЧерткова  А.В. (316[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "ПС \"\"Креативное проектирование\"",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T035",
+        "teacher": "Слепак Е.В.",
+        "teacher_codes": [
+          "SRC-T035"
+        ],
+        "teachers": [
+          "Слепак Е.В."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r26c11",
+        "raw": "ПС \"\"Креативное проектирование\" \n\nСлепак Е.В. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "220",
+        "subgroup": "",
+        "source_block": "r10c3",
+        "raw": "Алгебра\n\nМорозов Е.А. (220[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T031",
+        "teacher": "Прозументик К.В.",
+        "teacher_codes": [
+          "SRC-T031"
+        ],
+        "teachers": [
+          "Прозументик К.В."
+        ],
+        "building": "Корпус 2",
+        "room": "306",
+        "subgroup": "",
+        "source_block": "r21c4",
+        "raw": "(ДОЦ) Основы российской государственности\n\nПрозументик К.В. (306[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Практикум по основам разработки тех. документации",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T025",
+        "teacher": "Налескина Д.О.",
+        "teacher_codes": [
+          "SRC-T025"
+        ],
+        "teachers": [
+          "Налескина Д.О."
+        ],
+        "building": "Корпус 3",
+        "room": "206",
+        "subgroup": "5",
+        "source_block": "r25c5",
+        "raw": "Практикум по основам разработки тех. документации\n\nНалескина Д.О. (206[3], 5)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T042",
+        "teacher": "Цидвинцев З.В.",
+        "teacher_codes": [
+          "SRC-T042"
+        ],
+        "teachers": [
+          "Цидвинцев З.В."
+        ],
+        "building": "Корпус 3",
+        "room": "305",
+        "subgroup": "6",
+        "source_block": "r25c5",
+        "raw": "Программирование\n\nЦидвинцев З.В. (305[3], 6)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "(ДОЦ) История России",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 3",
+        "room": "110",
+        "subgroup": "",
+        "source_block": "r27c6",
+        "raw": "(ДОЦ) История России\n\nИсмакаева И.Д. (110[3])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "Корпус 1",
+        "room": "403",
+        "subgroup": "",
+        "source_block": "r20c12",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (403[1])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 1,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "Конституционное право",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T033",
+        "teacher": "Ромашов П.А.",
+        "teacher_codes": [
+          "SRC-T033"
+        ],
+        "teachers": [
+          "Ромашов П.А."
+        ],
+        "building": "Корпус 2",
+        "room": "318",
+        "subgroup": "",
+        "source_block": "r30c13",
+        "raw": "Конституционное право\n\nРомашов П.А. (318[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T037",
+        "teacher": "Смольянина Е.А., Войшко О.О.",
+        "teacher_codes": [
+          "SRC-T037",
+          "SRC-T005"
+        ],
+        "teachers": [
+          "Смольянина Е.А.",
+          "Войшко О.О."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r30c14",
+        "raw": "Практ. курс англ.языка\n\nСмольянина Е.А. (307[2], 1)\nВойшко О.О. (308[2], 3)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ.курс вт. яз (китайский)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T001",
+        "teacher": "Альметова С.П.",
+        "teacher_codes": [
+          "SRC-T001"
+        ],
+        "teachers": [
+          "Альметова С.П."
+        ],
+        "building": "Корпус 2",
+        "room": "305",
+        "subgroup": "2",
+        "source_block": "r12c15",
+        "raw": "Практ.курс вт. яз (китайский)\n\nАльметова  С.П. (305[2], 2)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ.курс вт. яз (немецкий)",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T024",
+        "teacher": "Мощанская Т.В.",
+        "teacher_codes": [
+          "SRC-T024"
+        ],
+        "teachers": [
+          "Мощанская Т.В."
+        ],
+        "building": "Корпус 2",
+        "room": "122",
+        "subgroup": "1",
+        "source_block": "r12c15",
+        "raw": "Практ.курс вт. яз (немецкий)\n\nМощанская Т.В. (122[2], 1)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "МБ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T034",
+        "teacher": "Сахипова М.С.",
+        "teacher_codes": [
+          "SRC-T034"
+        ],
+        "teachers": [
+          "Сахипова М.С."
+        ],
+        "building": "Корпус 2",
+        "room": "211",
+        "subgroup": "2",
+        "source_block": "r31c7",
+        "raw": "Цифровая грамотность\n\nСахипова  М.С. (211[2], 2)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "МБ-25-2"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "307",
+        "subgroup": "",
+        "source_block": "r14c8",
+        "raw": "Математический анализ I\n\nЕремеева  Ю.Д. (307[1])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "МБ-25-3"
+        ],
+        "subject": "Линейная алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T018",
+        "teacher": "Логинова В.В.",
+        "teacher_codes": [
+          "SRC-T018"
+        ],
+        "teachers": [
+          "Логинова В.В."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r30c9",
+        "raw": "Линейная алгебра\n\nЛогинова В.В. (115[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "МБ-25-4"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T006",
+        "teacher": "Глушков А.В.",
+        "teacher_codes": [
+          "SRC-T006"
+        ],
+        "teachers": [
+          "Глушков А.В."
+        ],
+        "building": "Корпус 2",
+        "room": "315",
+        "subgroup": "",
+        "source_block": "r19c10",
+        "raw": "(ДОЦ) Основы российской государственности\n\nГлушков А.В. (315[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Цифровая грамотность",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T013",
+        "teacher": "Исмакаева И.Д.",
+        "teacher_codes": [
+          "SRC-T013"
+        ],
+        "teachers": [
+          "Исмакаева И.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "210",
+        "subgroup": "2",
+        "source_block": "r24c11",
+        "raw": "Цифровая грамотность\n\nИсмакаева И.Д. (210[2], 2)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Практикум по основам разработки тех. документации",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T017",
+        "teacher": "Кушев В.О.",
+        "teacher_codes": [
+          "SRC-T017"
+        ],
+        "teachers": [
+          "Кушев В.О."
+        ],
+        "building": "Корпус 3",
+        "room": "511",
+        "subgroup": "1",
+        "source_block": "r25c3",
+        "raw": "Практикум по основам разработки тех. документации\n\nКушев В.О. (511[3], 1)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "РИС-25-1"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T019",
+        "teacher": "Марквирер В.Д.",
+        "teacher_codes": [
+          "SRC-T019"
+        ],
+        "teachers": [
+          "Марквирер В.Д."
+        ],
+        "building": "Корпус 3",
+        "room": "510",
+        "subgroup": "2",
+        "source_block": "r25c3",
+        "raw": "Программирование\n\nМарквирер В.Д. (510[3], 2)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "РИС-25-2"
+        ],
+        "subject": "Алгебра",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T022",
+        "teacher": "Морозов Е.А.",
+        "teacher_codes": [
+          "SRC-T022"
+        ],
+        "teachers": [
+          "Морозов Е.А."
+        ],
+        "building": "Корпус 2",
+        "room": "312",
+        "subgroup": "",
+        "source_block": "r13c4",
+        "raw": "Алгебра\n\nМорозов Е.А. (312[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Практикум по основам разработки тех. документации",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T025",
+        "teacher": "Налескина Д.О.",
+        "teacher_codes": [
+          "SRC-T025"
+        ],
+        "teachers": [
+          "Налескина Д.О."
+        ],
+        "building": "Корпус 3",
+        "room": "206",
+        "subgroup": "6",
+        "source_block": "r24c5",
+        "raw": "Практикум по основам разработки тех. документации\n\nНалескина Д.О. (206[3], 6)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "РИС-25-3"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T042",
+        "teacher": "Цидвинцев З.В.",
+        "teacher_codes": [
+          "SRC-T042"
+        ],
+        "teachers": [
+          "Цидвинцев З.В."
+        ],
+        "building": "Корпус 3",
+        "room": "305",
+        "subgroup": "5",
+        "source_block": "r24c5",
+        "raw": "Программирование\n\nЦидвинцев З.В. (305[3], 5)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "РИС-25-4"
+        ],
+        "subject": "Профориентационный семинар",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T028",
+        "teacher": "Плаксин М.А.",
+        "teacher_codes": [
+          "SRC-T028"
+        ],
+        "teachers": [
+          "Плаксин М.А."
+        ],
+        "building": "Корпус 2",
+        "room": "306",
+        "subgroup": "",
+        "source_block": "r12c6",
+        "raw": "Профориентационный семинар\n\nПлаксин М.А. (306[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "Ю-25-1"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "Корпус 2",
+        "room": "320",
+        "subgroup": "",
+        "source_block": "r37c12",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (320[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 2,
+        "groups": [
+          "Ю-25-2"
+        ],
+        "subject": "Теория государства и права",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T003",
+        "teacher": "Атаманюк Я.Д.",
+        "teacher_codes": [
+          "SRC-T003"
+        ],
+        "teachers": [
+          "Атаманюк Я.Д."
+        ],
+        "building": "Корпус 1",
+        "room": "317",
+        "subgroup": "",
+        "source_block": "r20c13",
+        "raw": "Теория государства и права\n\nАтаманюк  Я.Д. (317[1])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-1"
+        ],
+        "subject": "Общий менеджмент (семинар)",
+        "lesson_type": "",
+        "teacher_code": "SRC-T038",
+        "teacher": "Сокерина А.В.",
+        "teacher_codes": [
+          "SRC-T038"
+        ],
+        "teachers": [
+          "Сокерина А.В."
+        ],
+        "building": "Корпус 2",
+        "room": "306",
+        "subgroup": "",
+        "source_block": "r25c14",
+        "raw": "Общий менеджмент (семинар)\n\nСокерина А.В. (306[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 3,
+        "groups": [
+          "ИЯ-25-2"
+        ],
+        "subject": "Практ. курс англ.языка",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T023",
+        "teacher": "Морозова И.С., Войшко О.О.",
+        "teacher_codes": [
+          "SRC-T023",
+          "SRC-T005"
+        ],
+        "teachers": [
+          "Морозова И.С.",
+          "Войшко О.О."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r20c15",
+        "raw": "Практ. курс англ.языка\n\nМорозова И.С. (311[2], 2)\nВойшко О.О. (306[2], 3)"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 3,
+        "groups": [
+          "МБ-25-1",
+          "МБ-25-2"
+        ],
+        "subject": "Микроэкономика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T020",
+        "teacher": "Молодчик М.А.",
+        "teacher_codes": [
+          "SRC-T020"
+        ],
+        "teachers": [
+          "Молодчик М.А."
+        ],
+        "building": "Корпус 1",
+        "room": "406",
+        "subgroup": "",
+        "source_block": "r11c7",
+        "raw": "Микроэкономика\n\nМолодчик М.А. (406[1])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 3,
+        "groups": [
+          "МБ-25-3",
+          "МБ-25-4"
+        ],
+        "subject": "Математический анализ I",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T010",
+        "teacher": "Закирова Г.А.",
+        "teacher_codes": [
+          "SRC-T010"
+        ],
+        "teachers": [
+          "Закирова Г.А."
+        ],
+        "building": "Корпус 2",
+        "room": "115",
+        "subgroup": "",
+        "source_block": "r28c9",
+        "raw": "Математический анализ I\n\nЗакирова Г.А. (115[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 3,
+        "groups": [
+          "МКИ-25-1"
+        ],
+        "subject": "Математика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T009",
+        "teacher": "Еремеева Ю.Д.",
+        "teacher_codes": [
+          "SRC-T009"
+        ],
+        "teachers": [
+          "Еремеева Ю.Д."
+        ],
+        "building": "Корпус 2",
+        "room": "309",
+        "subgroup": "",
+        "source_block": "r28c11",
+        "raw": "Математика\n\nЕремеева  Ю.Д. (309[2])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 3,
+        "groups": [
+          "РИС-25-1",
+          "РИС-25-2",
+          "РИС-25-3",
+          "РИС-25-4"
+        ],
+        "subject": "Программирование",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T004",
+        "teacher": "Викентьева О.Л.",
+        "teacher_codes": [
+          "SRC-T004"
+        ],
+        "teachers": [
+          "Викентьева О.Л."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r9c3",
+        "raw": "Программирование\n\nВикентьева О.Л. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 3,
+        "groups": [
+          "Ю-25-1",
+          "Ю-25-2"
+        ],
+        "subject": "(ДОЦ) Основы российской государственности",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T016",
+        "teacher": "Кимерлинг А.С.",
+        "teacher_codes": [
+          "SRC-T016"
+        ],
+        "teachers": [
+          "Кимерлинг А.С."
+        ],
+        "building": "",
+        "room": "",
+        "subgroup": "",
+        "source_block": "r16c12",
+        "raw": "(ДОЦ) Основы российской государственности\n\nКимерлинг А.С. (онлайн[0])"
+      },
+      {
+        "date": "2025-09-06",
+        "period": 4,
+        "groups": [
+          "ИЯ-25-1",
+          "ИЯ-25-2"
+        ],
+        "subject": "Риторика",
+        "lesson_type": "Семинар",
+        "teacher_code": "SRC-T027",
+        "teacher": "Пантелеева Л.М.",
+        "teacher_codes": [
+          "SRC-T027"
+        ],
+        "teachers": [
+          "Пантелеева Л.М."
+        ],
+        "building": "Корпус 2",
+        "room": "124",
+        "subgroup": "",
+        "source_block": "r10c14",
+        "raw": "Риторика\n\nПантелеева Л.М. (124[2])"
+      }
+    ],
+    "unscheduled": []
+  }
+}
