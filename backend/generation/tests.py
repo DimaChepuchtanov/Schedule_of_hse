@@ -1,11 +1,12 @@
 import json
+import urllib.error
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
 from django.test import SimpleTestCase
 
-from generation.catalog import FREE_OPENROUTER_MODELS, resolve_model
+from generation.catalog import FREE_OPENROUTER_MODELS, list_models_for_ui, resolve_model
 from generation.constraints import parse_restriction
 from generation.engine import generate_schedule
 from generation.exceptions import GenerationError
@@ -100,6 +101,11 @@ class GenerationContractTests(SimpleTestCase):
             resolve_model("openrouter:new-lab/demo:free").model_id, "new-lab/demo:free"
         )
         self.assertEqual(resolve_model("gigachat:GigaChat-2-Max").provider, "gigachat")
+        self.assertEqual(resolve_model("cursor:composer-2.5").provider, "cursor")
+        self.assertEqual(resolve_model("solver:ortools").provider, "solver")
+        keys = {item["key"] for item in list_models_for_ui()}
+        self.assertIn("cursor:composer-2.5", keys)
+        self.assertIn("openai:gpt-4o-mini", keys)
 
     def test_sample_payload_uses_import_column_names(self):
         self.assertIn("Код группы", SAMPLE_PAYLOAD["groups"][0])
@@ -152,6 +158,7 @@ class GenerationContractTests(SimpleTestCase):
         with (
             patch.object(Config, "GIGACHAT_API_KEY", "test-authorization-key"),
             patch.object(Config, "GIGACHAT_SCOPE", "GIGACHAT_API_PERS"),
+            patch.object(Config, "GIGACHAT_CA_BUNDLE", ""),
             patch(
                 "generation.providers.urllib.request.urlopen",
                 side_effect=[oauth_response, completion_response],
@@ -172,6 +179,23 @@ class GenerationContractTests(SimpleTestCase):
         self.assertEqual(json.loads(chat_request.data)["max_tokens"], 777)
         self.assertEqual(result.model, "GigaChat-2-Max")
         self.assertEqual(result.usage, {"total_tokens": 12})
+
+    def test_gigachat_certificate_error_asks_for_ca_bundle(self):
+        with (
+            patch.object(Config, "GIGACHAT_API_KEY", "test-authorization-key"),
+            patch.object(Config, "GIGACHAT_CA_BUNDLE", ""),
+            patch(
+                "generation.providers.urllib.request.urlopen",
+                side_effect=urllib.error.URLError(
+                    " [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: "
+                    "self-signed certificate in certificate chain (_ssl.c:1010)"
+                ),
+            ),
+        ):
+            with self.assertRaises(GenerationError) as raised:
+                ChatClient()._gigachat_access_token()
+        self.assertIn("GIGACHAT_CA_BUNDLE", str(raised.exception))
+        self.assertNotIn("_ssl.c", str(raised.exception))
 
     def test_gigachat_ca_bundle_extends_default_trust_store(self):
         with (
@@ -312,6 +336,9 @@ class GenerationContractTests(SimpleTestCase):
         self.assertIn("notes", payload)
         self.assertIn("open", messages[0]["content"])
         self.assertIn("Нельзя сваливать", messages[0]["content"])
+        self.assertIn("понедельник–пятницу", messages[0]["content"])
+        self.assertIn("Суббота — рабочий запас", messages[0]["content"])
+        self.assertIn("7-я и 8-я", messages[0]["content"])
         self.assertEqual(len(payload["notes"]), 7)
         self.assertIn("только по понедельникам", messages[1]["content"])
         self.assertIn("компьютерном классе", messages[1]["content"])

@@ -211,6 +211,11 @@ try {
 
     Write-Host 'Starting the Compose project with the generation profile...'
     Invoke-Compose -Arguments $upArgs
+    $workerState = Get-ServiceState -Service 'worker'
+    if ($workerState -and $workerState.Status -eq 'created') {
+        Write-Host 'Worker was created but not started; starting it...'
+        Invoke-Compose -Arguments @('start', 'worker')
+    }
     if ($StartOnly) {
         exit 0
     }

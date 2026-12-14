@@ -121,6 +121,40 @@ class SolveScheduleTests(unittest.TestCase):
         self.assertEqual(result["summary"]["lesson_periods_scheduled"], 1)
         self.assertEqual(result["schedule"]["entries"][0]["groups"], ["G1"])
 
+    def test_same_day_group_periods_are_consecutive(self):
+        payload = _payload(
+            hours="4",
+            slots=[
+                {"number": str(number), "starts_at": "08:10", "ends_at": "09:30"}
+                for number in range(1, 9)
+            ],
+        )
+        result = solve_schedule(payload)
+        by_day: dict[str, list[int]] = {}
+        for entry in result["schedule"]["entries"]:
+            by_day.setdefault(entry["date"], []).append(int(entry["period"]))
+        self.assertEqual(result["summary"]["lesson_periods_scheduled"], 2)
+        for periods in by_day.values():
+            ordered = sorted(periods)
+            self.assertEqual(ordered[-1] - ordered[0] + 1, len(ordered))
+
+    def test_saturday_allows_only_morning_periods(self):
+        payload = _payload(
+            hours="8",
+            slots=[
+                {"number": str(number), "starts_at": "08:10", "ends_at": "09:30"}
+                for number in range(1, 9)
+            ],
+        )
+        payload["week"]["start"] = "2025-09-06"
+        payload["week"]["end"] = "2025-09-06"
+        result = solve_schedule(payload)
+        periods = [entry["period"] for entry in result["schedule"]["entries"]]
+        self.assertTrue(periods)
+        self.assertTrue(all(period <= 3 for period in periods))
+        self.assertEqual(result["summary"]["lesson_periods_scheduled"], 3)
+        self.assertEqual(result["summary"]["lesson_periods_unscheduled"], 1)
+
     def test_leaves_conflicting_demand_unscheduled(self):
         payload = _payload(hours="4")
         payload["week"]["end"] = "2025-09-01"

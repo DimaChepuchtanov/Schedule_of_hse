@@ -54,8 +54,28 @@ def _gigachat(model_id: str, label: str) -> ModelSpec:
     )
 
 
-# Three OpenRouter :free chat models for the first bake-off.
-# IDs were taken from the live OpenRouter catalog on 2026-12-06.
+def _cursor(model_id: str, label: str) -> ModelSpec:
+    return ModelSpec(
+        key=f"cursor:{model_id}",
+        provider="cursor",
+        model_id=model_id,
+        label=label,
+        free=False,
+        api_url="",
+    )
+
+
+def _solver() -> ModelSpec:
+    return ModelSpec(
+        key="solver:ortools",
+        provider="solver",
+        model_id="ortools",
+        label="Только OR-Tools (без LLM)",
+        free=True,
+        api_url="",
+    )
+
+
 FREE_OPENROUTER_MODELS: tuple[ModelSpec, ...] = (
     _openrouter("google/gemma-4-31b-it:free", "Gemma 4 31B Instruct"),
     _openrouter("nvidia/nemotron-3.5-lightning:free", "Nemotron 3.5 Lightning"),
@@ -71,15 +91,29 @@ OPENAI_MODELS: tuple[ModelSpec, ...] = (
     _openai("gpt-4o", "GPT-4o"),
 )
 
-GIGACHAT_MODELS: tuple[ModelSpec, ...] = (_gigachat("GigaChat-2-Max", "GigaChat 2 Max"),)
+GIGACHAT_MODELS: tuple[ModelSpec, ...] = (
+    _gigachat("GigaChat-3-Ultra", "GigaChat 3 Ultra"),
+    _gigachat("GigaChat-2-Max", "GigaChat 2 Max"),
+    _gigachat("GigaChat-2-Pro", "GigaChat 2 Pro"),
+    _gigachat("GigaChat-2-Lite", "GigaChat 2 Lite"),
+)
+
+CURSOR_MODELS: tuple[ModelSpec, ...] = (_cursor("composer-2.5", "Cursor Composer 2.5"),)
 
 CATALOG: dict[str, ModelSpec] = {
-    spec.key: spec for spec in (*FREE_OPENROUTER_MODELS, *OPENAI_MODELS, *GIGACHAT_MODELS)
+    spec.key: spec
+    for spec in (
+        _solver(),
+        *GIGACHAT_MODELS,
+        *CURSOR_MODELS,
+        *OPENAI_MODELS,
+        *FREE_OPENROUTER_MODELS,
+    )
 }
 
 
 def default_model_key() -> str:
-    return Config.GENERATION_MODEL or FREE_OPENROUTER_MODELS[0].key
+    return Config.GENERATION_MODEL or "gigachat:GigaChat-2-Max"
 
 
 def resolve_model(key: str | None = None) -> ModelSpec:
@@ -103,11 +137,50 @@ def resolve_model(key: str | None = None) -> ModelSpec:
         if not model_id:
             raise GenerationError("GigaChat model id is empty.")
         return _gigachat(model_id, model_id)
+    if selected.startswith("cursor:"):
+        model_id = selected.split(":", 1)[1]
+        if not model_id:
+            raise GenerationError("Cursor model id is empty.")
+        return _cursor(model_id, model_id)
+    if selected in {"solver:ortools", "ortools"}:
+        return _solver()
     raise GenerationError(
-        "Unknown model key. Use openrouter:<id>, openai:<id> or gigachat:<id>, "
-        f"for example {FREE_OPENROUTER_MODELS[0].key}."
+        "Unknown model key. Use solver:ortools, gigachat:<id>, cursor:<id>, "
+        "openai:<id> or openrouter:<id>."
     )
+
+
+def model_is_available(spec: ModelSpec) -> bool:
+    if spec.provider == "solver":
+        return True
+    if spec.provider == "gigachat":
+        return bool(Config.GIGACHAT_API_KEY)
+    if spec.provider == "openai":
+        return bool(Config.OPENAI_API_KEY)
+    if spec.provider == "openrouter":
+        return bool(Config.OPENROUTER_API_KEY)
+    if spec.provider == "cursor":
+        if not Config.CURSOR_API_KEY:
+            return False
+        try:
+            import cursor_sdk  # noqa: F401
+        except ImportError:
+            return False
+        return True
+    return False
 
 
 def list_models() -> list[ModelSpec]:
     return list(CATALOG.values())
+
+
+def list_models_for_ui() -> list[dict[str, object]]:
+    return [
+        {
+            "key": spec.key,
+            "label": spec.label,
+            "provider": spec.provider,
+            "available": model_is_available(spec),
+        }
+        for spec in list_models()
+    ]

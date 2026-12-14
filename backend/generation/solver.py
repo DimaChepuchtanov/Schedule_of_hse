@@ -10,6 +10,11 @@ from ortools.sat.python import cp_model
 from .exceptions import GenerationError
 
 HOURS_PER_PERIOD = 2
+MAX_GROUP_PERIODS_PER_DAY = 6
+SATURDAY_MAX_PERIOD = 3
+WEEKDAY_DAY_BONUS = 8000
+SATURDAY_DAY_BONUS = 400
+SATURDAY_PLACEMENT_PENALTY = 50_000
 WEEKDAYS = {
     "понедельник": 0,
     "monday": 0,
@@ -87,7 +92,9 @@ def solve_schedule(
     teacher_budgets = _teacher_budgets(payload["workload"])
 
     for demand_index, demand in enumerate(demands):
-        for slot_index, (day, _period, _day_slot_index) in enumerate(date_slots):
+        for slot_index, (day, period, _day_slot_index) in enumerate(date_slots):
+            if not _slot_allowed(day, period):
+                continue
             teacher_days_off = dict(demand.teacher_days_off)
             eligible_teachers = [
                 code
@@ -149,14 +156,19 @@ def solve_schedule(
         if matching:
             model.Add(HOURS_PER_PERIOD * sum(matching) <= budget)
 
-    occupied = _add_group_gap_variables(model, group_slot_placements, groups, date_slots)
+    gaps, day_used = _add_group_gap_variables(
+        model, group_slot_placements, groups, date_slots
+    )
     objective_terms = []
     for (_demand_index, slot_index), placed in placements.items():
-        _day, period, day_slot_index = date_slots[slot_index]
+        day, period, day_slot_index = date_slots[slot_index]
         objective_terms.append(1_000_000 * placed)
         objective_terms.append(-(period - 1) * 100 * placed)
         objective_terms.append(-day_slot_index * 10 * placed)
-    objective_terms.extend(-200 * gap for gap in occupied)
+        if day.weekday() == 5:
+            objective_terms.append(-SATURDAY_PLACEMENT_PENALTY * placed)
+    objective_terms.extend(-200 * gap for gap in gaps)
+    objective_terms.extend(weight * used for used, weight in day_used)
     model.Maximize(sum(objective_terms))
 
     solver = cp_model.CpSolver()
@@ -345,8 +357,8 @@ def _solve_lesson_blocks(
             for teacher_code in block["teachers"]
             for day in teacher_days_off.get(teacher_code, ())
         }
-        for slot_index, (day, _period, _day_slot) in enumerate(date_slots):
-            if day.weekday() in unavailable_days:
+        for slot_index, (day, period, _day_slot) in enumerate(date_slots):
+            if not _slot_allowed(day, period) or day.weekday() in unavailable_days:
                 continue
             placed = model.NewBoolVar(f"block_{block_index}_slot_{slot_index}")
             placements[block_index, slot_index] = placed
@@ -366,14 +378,19 @@ def _solve_lesson_blocks(
     ):
         model.Add(sum(assignments) <= 1)
 
-    occupied = _add_group_gap_variables(model, group_slot_placements, groups, date_slots)
+    gaps, day_used = _add_group_gap_variables(
+        model, group_slot_placements, groups, date_slots
+    )
     objective_terms = []
     for (_block_index, slot_index), placed in placements.items():
-        _day, period, day_slot = date_slots[slot_index]
+        day, period, day_slot = date_slots[slot_index]
         objective_terms.append(1_000_000 * placed)
         objective_terms.append(-(period - 1) * 100 * placed)
         objective_terms.append(-day_slot * 10 * placed)
-    objective_terms.extend(-200 * gap for gap in occupied)
+        if day.weekday() == 5:
+            objective_terms.append(-SATURDAY_PLACEMENT_PENALTY * placed)
+    objective_terms.extend(-200 * gap for gap in gaps)
+    objective_terms.extend(weight * used for used, weight in day_used)
     model.Maximize(sum(objective_terms))
 
     solver = cp_model.CpSolver()
@@ -597,6 +614,15 @@ def _build_demands(
     return demands
 
 
+def _slot_allowed(day: date, period: int) -> bool:
+    weekday = day.weekday()
+    if weekday >= 6:
+        return False
+    if weekday == 5:
+        return int(period) <= SATURDAY_MAX_PERIOD
+    return True
+
+
 def _teacher_budgets(
     workload: list[dict[str, Any]],
 ) -> dict[tuple[str, str, str, str, str], int]:
@@ -651,10 +677,11 @@ def _add_group_gap_variables(
     group_slot_placements: dict[tuple[str, int], list[Any]],
     groups: dict[str, dict[str, Any]],
     date_slots: list[tuple[date, int, int]],
-) -> list[Any]:
+) -> tuple[list[Any], list[tuple[Any, int]]]:
     dates = sorted({day for day, _period, _index in date_slots})
     period_numbers = sorted({period for _day, period, _index in date_slots})
-    gaps = []
+    gaps: list[Any] = []
+    day_used: list[tuple[Any, int]] = []
     for group_code in groups:
         for day in dates:
             day_slot_indexes = [
@@ -678,5 +705,12 @@ def _add_group_gap_variables(
                 model.Add(gap <= after)
                 model.Add(gap + occupied[position] <= 1)
                 model.Add(gap >= before + after - occupied[position] - 1)
+                model.Add(gap == 0)
                 gaps.append(gap)
-    return gaps
+            daily_limit = SATURDAY_MAX_PERIOD if day.weekday() == 5 else MAX_GROUP_PERIODS_PER_DAY
+            model.Add(sum(occupied) <= daily_limit)
+            used = model.NewBoolVar(f"day_used_{group_code}_{day.isoformat()}")
+            model.AddMaxEquality(used, occupied)
+            bonus = WEEKDAY_DAY_BONUS if day.weekday() < 5 else SATURDAY_DAY_BONUS
+            day_used.append((used, bonus))
+    return gaps, day_used

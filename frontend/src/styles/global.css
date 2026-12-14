@@ -118,6 +118,20 @@ input {
   text-decoration: none;
   font-weight: 600;
 }
+.page-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.page-button--secondary {
+  color: var(--green);
+  background: white;
+  border: 1px solid var(--green);
+}
+.data-import__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .page-status {
   display: flex;
   flex-direction: column;

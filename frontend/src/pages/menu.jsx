@@ -12,9 +12,102 @@ const sections = [
   { key: "directories", title: "Справочники", icon: BookOpen, to: "/menu/?section=directories",
     description: "Вуз, корпуса, аудитории, пары и учебные модули пермского кампуса НИУ ВШЭ." },
   { key: "generate", title: "Генерация расписания", icon: CalendarDays, to: "/menu/?section=generate",
-    description: "Генератор готовится к запуску. Пока можно проверить учебный план и нагрузку преподавателей." },
+    description: "OR-Tools собирает неделю из данных в базе, выбранная модель правит ограничения." },
   { key: "history", title: "История расписаний", icon: History, to: "/menu/?section=history" },
 ];
+
+async function csrfHeaders() {
+  const csrf = await fetch("/api/csrf/", { credentials: "include", cache: "no-store" });
+  if (!csrf.ok) throw new Error("Не удалось получить CSRF-токен.");
+  const { csrfToken } = await csrf.json();
+  return { "X-CSRFToken": csrfToken, "Content-Type": "application/json" };
+}
+
+function GenerateSection() {
+  const [models, setModels] = useState([]);
+  const [model, setModel] = useState("");
+  const [snapshot, setSnapshot] = useState(null);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/generation/settings/", { credentials: "include", signal: controller.signal })
+      .then((response) => response.json().then((data) => ({ ok: response.ok, data })))
+      .then(({ ok, data }) => {
+        if (!ok) throw new Error(data.detail || "Не удалось загрузить настройки генерации.");
+        setModels(data.models || []);
+        setModel(data.model || "");
+        setSnapshot(data.import || null);
+      })
+      .catch((failure) => {
+        if (failure.name !== "AbortError") setError(failure.message);
+      });
+    return () => controller.abort();
+  }, []);
+
+  async function saveModel(next) {
+    setModel(next);
+    setError("");
+    const headers = await csrfHeaders();
+    const response = await fetch("/api/generation/settings/update/", {
+      method: "POST",
+      credentials: "include",
+      headers,
+      body: JSON.stringify({ model: next }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Не удалось сохранить модель.");
+    setModels(data.models || models);
+  }
+
+  async function run() {
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      if (model) await saveModel(model);
+      const headers = await csrfHeaders();
+      const response = await fetch("/api/generation/run/", {
+        method: "POST",
+        credentials: "include",
+        headers,
+        body: JSON.stringify({ model }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Не удалось запустить генерацию.");
+      setMessage(data.message || "Генерация запущена.");
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <>
+    <p>Сначала загрузите группы, учебный план и нагрузку. Затем выберите модель правок и запустите неделю.</p>
+    <p>
+      <Link className="portal-primary" to="/data-import/">Импорт исходных данных <ArrowRight /></Link>
+    </p>
+    {snapshot && <p>В базе: групп {snapshot.groups}, строк плана {snapshot.study_plan}, нагрузки {snapshot.workload}.</p>}
+    <label htmlFor="generation-model">Модель для ограничений</label>
+    <select id="generation-model" value={model} onChange={(event) => saveModel(event.target.value).catch((failure) => setError(failure.message))}>
+      {models.map((item) => (
+        <option key={item.key} value={item.key} disabled={!item.available}>
+          {item.label}{item.available ? "" : " (нет ключа)"}
+        </option>
+      ))}
+    </select>
+    <p>
+      <button className="portal-primary" type="button" onClick={run} disabled={busy}>
+        {busy ? "Запускаем…" : "Сгенерировать неделю"}
+      </button>
+    </p>
+    {message && <p role="status">{message}</p>}
+    {error && <p role="alert">{error}</p>}
+  </>;
+}
 
 function Overview({ canEdit }) {
   return <>
@@ -91,7 +184,7 @@ export default function MenuPage() {
         <h1>{section.title}</h1>
         {section.description && <p>{section.description}</p>}
         {key === "directories" && <DirectoriesSection />}
-        {key === "generate" && <Link className="portal-primary" to="/data-import/">Проверить исходные данные <ArrowRight /></Link>}
+        {key === "generate" && <GenerateSection />}
         {key === "history" && <ScheduleHistory canEdit={user.is_superuser} />}
       </> : <Navigate to="/menu/" replace />}
     </main>

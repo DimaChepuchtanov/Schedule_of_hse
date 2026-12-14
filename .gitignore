@@ -35,3 +35,6 @@ db.sqlite3-journal
 
 /backend/staticfiles/
 /media/
+/certs/*.crt
+/certs/*.pem
+/certs/*.cer

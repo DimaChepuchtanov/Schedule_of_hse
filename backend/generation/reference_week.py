@@ -386,10 +386,15 @@ def build_amendment_messages(
 ) -> list[dict[str, str]]:
     request_data = build_amendment_request(metadata, dataset, assignments)
     user_prompt = (
-        "Вот вся неделя и сырые notes. Править минимум: только нарушения notes "
-        "и тех, кого надо сдвинуть с нужной клетки. Не переноси всех на понедельник. "
-        "Если слот свободен — бери из open. Если занят — перенеси жильца на другой "
-        "день или пару, затем поставь блок из notes. "
+        "Вот вся неделя и сырые notes. Править минимум: нарушения notes, "
+        "перегруз дня (больше 5 пар у группы) и тех, кого надо сдвинуть с клетки. "
+        "Растяни нагрузку на понедельник–пятницу: не складывай неделю в 2–3 дня "
+        "и не оставляй пустые будни, если в другие дни уже 5+ пар. "
+        "Суббота только утром (пары 1–3) и только если будни уже не вмещают. "
+        "Не переноси всех на понедельник и не ставь 7–8 пар в один день. "
+        "У группы в один день пары только подряд, без окон (не 1-я и 3-я). "
+        "Если слот свободен — бери из open. Если занят — перенеси жильца на "
+        "недогруженный другой день или пару, затем поставь блок из notes. "
         "Ответ — JSON с ключами changes и unscheduled.\n"
         + json.dumps(request_data, ensure_ascii=False, separators=(",", ":"))
     )
@@ -628,7 +633,7 @@ def _try_place(
         occupancy.get(key) not in {None, block_id}
         for key in _resource_keys(block, rooms, day, period)
     )
-    if clash:
+    if clash or _creates_group_window(by_id, blocks, block_id, day, period):
         return False
     for key in _resource_keys(block, rooms, day, period):
         occupancy[key] = block_id
@@ -639,6 +644,28 @@ def _try_place(
         current["room"] = rooms[0][1]
     by_id[block_id] = current
     return True
+
+
+def _creates_group_window(
+    by_id: dict[str, dict[str, Any]],
+    blocks: dict[str, dict[str, Any]],
+    block_id: str,
+    day: date,
+    period: int,
+) -> bool:
+    iso = day.isoformat()
+    for group in blocks[block_id]["groups"]:
+        periods = [period]
+        for other_id, item in by_id.items():
+            if other_id == block_id or group not in (blocks.get(other_id) or {}).get("groups", []):
+                continue
+            if str(item.get("date")) != iso:
+                continue
+            periods.append(int(item["period"]))
+        ordered = sorted(set(periods))
+        if ordered and ordered[-1] - ordered[0] + 1 > len(ordered):
+            return True
+    return False
 
 
 def _slot_taken(

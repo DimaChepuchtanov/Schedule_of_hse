@@ -18,6 +18,17 @@ from .exceptions import GenerationError
 GIGACHAT_OAUTH_URL = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
 
 
+def _gigachat_network_error(where: str, reason: object) -> str:
+    text = str(reason)
+    lowered = text.casefold()
+    if "certificate_verify_failed" in lowered or "certificate verify failed" in lowered:
+        return (
+            f"{where}: сертификат GigaChat не принят. "
+            "Укажите в .env путь GIGACHAT_CA_BUNDLE к сертификату НУЦ Минцифры."
+        )
+    return f"{where} is unreachable: {reason}"
+
+
 @dataclass(frozen=True)
 class ChatResult:
     text: str
@@ -41,6 +52,8 @@ class ChatClient:
         *,
         max_tokens: int | None = None,
     ) -> ChatResult:
+        if spec.provider == "cursor":
+            return self._cursor_complete(spec, messages)
         payload = {
             "model": spec.model_id,
             "temperature": 0,
@@ -73,7 +86,7 @@ class ChatClient:
                 f"{spec.key} returned HTTP {error.code}: {detail[:500]}"
             ) from error
         except urllib.error.URLError as error:
-            raise GenerationError(f"{spec.key} is unreachable: {error.reason}") from error
+            raise GenerationError(_gigachat_network_error(spec.key, error.reason)) from error
         try:
             data = json.loads(raw)
         except json.JSONDecodeError as error:
@@ -122,9 +135,7 @@ class ChatClient:
                 f"GigaChat token request returned HTTP {error.code}: {detail[:500]}"
             ) from error
         except urllib.error.URLError as error:
-            raise GenerationError(
-                f"GigaChat token endpoint is unreachable: {error.reason}"
-            ) from error
+            raise GenerationError(_gigachat_network_error("GigaChat token endpoint", error.reason)) from error
 
         try:
             data = json.loads(raw)
@@ -149,14 +160,12 @@ class ChatClient:
         return token
 
     @staticmethod
-    def _gigachat_ssl_context() -> ssl.SSLContext | None:
-        ca_bundle = Config.GIGACHAT_CA_BUNDLE
-        if not ca_bundle:
-            return None
-
+    def _gigachat_ssl_context() -> ssl.SSLContext:
         try:
             context = ssl.create_default_context()
-            context.load_verify_locations(cafile=ca_bundle)
+            ca_bundle = Config.GIGACHAT_CA_BUNDLE
+            if ca_bundle:
+                context.load_verify_locations(cafile=ca_bundle)
         except (OSError, ssl.SSLError) as error:
             raise GenerationError(
                 f"Could not load the GigaChat CA certificate from GIGACHAT_CA_BUNDLE: {error}"
@@ -175,3 +184,27 @@ class ChatClient:
                 raise GenerationError("Set OPENAI_API_KEY in .env.")
             return key
         raise GenerationError(f"Unsupported provider {spec.provider}.")
+
+    def _cursor_complete(self, spec: ModelSpec, messages: list[dict[str, str]]) -> ChatResult:
+        try:
+            from cursor_sdk import Agent, AgentOptions, LocalAgentOptions
+        except ImportError as error:
+            raise GenerationError("Install cursor-sdk to use cursor:<model>.") from error
+        api_key = Config.CURSOR_API_KEY
+        if not api_key:
+            raise GenerationError("Set CURSOR_API_KEY in .env.")
+        from django.conf import settings
+
+        prompt = "\n\n".join(f"{item['role']}:\n{item['content']}" for item in messages)
+        result = Agent.prompt(
+            prompt,
+            AgentOptions(
+                api_key=api_key,
+                model=spec.model_id,
+                local=LocalAgentOptions(cwd=str(settings.BASE_DIR.parent.parent)),
+            ),
+        )
+        text = str(getattr(result, "result", "") or "")
+        if not text.strip():
+            raise GenerationError("Cursor agent returned an empty message.")
+        return ChatResult(text=text, model=spec.model_id, usage={})

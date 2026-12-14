@@ -20,6 +20,7 @@ class Config:
     GIGACHAT_API_KEY = os.getenv("GIGACHAT_API_KEY", "").strip()
     GIGACHAT_SCOPE = os.getenv("GIGACHAT_SCOPE", "GIGACHAT_API_PERS").strip()
     GIGACHAT_CA_BUNDLE = os.getenv("GIGACHAT_CA_BUNDLE", "").strip()
+    CURSOR_API_KEY = os.getenv("CURSOR_API_KEY", "").strip()
     GENERATION_MODEL = os.getenv("GENERATION_MODEL", "").strip()
     DJANGO_COOKIE_SECURE = os.getenv("DJANGO_COOKIE_SECURE", "0").strip().lower() in {
         "1",
