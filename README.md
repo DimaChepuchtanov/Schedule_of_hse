@@ -117,24 +117,3 @@ docker compose --project-directory orchestration --file orchestration/compose.ya
 | Полозников Артём | Разработчик |
 | Усманова Дарья | Аналитик, тестировщик |
 | Могильникова Софья | Тестировщик, аналитик |
-
-## Проверка моделей из консоли (без кабинета)
-
-Локально, не в Docker, для `GIGACHAT_CA_BUNDLE` укажите Windows-путь к тому же PEM.
-
-```powershell
-uv sync --all-groups
-uv run --no-sync python backend\manage.py probe_generation_models --model gigachat:GigaChat-2-Max
-uv run python scripts\probe_cursor_agent.py
-```
-
-`uv sync --group cursor` без `--all-groups` снимает ruff из venv — так не делайте.
-
-Прогон «солвер, затем правки» по тестовой неделе 1 курса:
-
-```powershell
-uv run --no-sync python scripts\solve_week_schedule.py --input test_data\first_course_september_2025_week1_reference_input.json --output solved_schedule_week_1.json
-uv run --no-sync python backend\manage.py probe_gigachat_amend_week --model gigachat:GigaChat-2-Pro --schedule solved_schedule_week_1.json
-```
-
-Если файла солвера ещё нет, добавьте `--solve`. Результат — `gigachat_week1_amend_result.json`. Прогон одной моделью без OR-Tools: `probe_gigachat_week`.
