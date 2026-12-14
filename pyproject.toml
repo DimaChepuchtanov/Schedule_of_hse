@@ -28,6 +28,10 @@ dependencies = [
 
 [dependency-groups]
 lint = ["ruff==0.17.4"]
+cursor = ["cursor-sdk"]
+
+[tool.uv]
+default-groups = ["lint", "cursor"]
 
 [tool.setuptools]
 package-dir = {"" = "backend"}

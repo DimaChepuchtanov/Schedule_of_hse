@@ -53,7 +53,27 @@ GIGACHAT_CA_BUNDLE=C:/path/to/russian_trusted_root_ca_pem.crt
 
 Инструкция по сертификатам есть в [документации GigaChat](https://developers.sber.ru/docs/ru/gigachat/certificates).
 
-Для проверки интеграции запустите из корня репозитория:
+Чтобы вызвать агента Cursor по API (не этот чат в IDE), добавьте ключ с
+[Integrations](https://cursor.com/dashboard/integrations):
+
+```dotenv
+CURSOR_API_KEY=cursor_...
+```
+
+Затем один раз подтяните SDK и запустите прогон по репозиторию:
+
+```powershell
+uv sync --all-groups
+uv run python scripts\probe_cursor_agent.py
+```
+
+`uv sync --group cursor` без `--all-groups` снимает ruff из venv — не используйте так.
+
+По умолчанию это тот же шаг, что у GigaChat: агент читает неделю и notes,
+пишет `cursor_week1_amend_changes.json`, скрипт применяет правки без наложений
+в `cursor_week1_amend_result.json`. Произвольный текст: `--prompt "..."`.
+
+Для проверки интеграции GigaChat запустите из корня репозитория:
 
 ```powershell
 uv run --no-sync python backend\manage.py probe_generation_models --model gigachat:GigaChat-2-Max
