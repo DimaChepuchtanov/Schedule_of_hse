@@ -1,4 +1,4 @@
-from backend.resources.services import build_example_workbook, parse_manual, parse_workbook
+from resources.services import build_example_workbook, parse_manual, parse_workbook
 from django.test import SimpleTestCase
 from openpyxl import Workbook
 

@@ -23,10 +23,15 @@ dependencies = [
     "openpyxl",
     "celery[redis]==5.7.0",
     "msgspec",
+    "ortools",
 ]
 
 [dependency-groups]
 lint = ["ruff==0.17.4"]
+cursor = ["cursor-sdk"]
+
+[tool.uv]
+default-groups = ["lint", "cursor"]
 
 [tool.setuptools]
 package-dir = {"" = "backend"}

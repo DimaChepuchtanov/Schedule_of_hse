@@ -12,4 +12,5 @@ INSTALLED_APPS: Final[tuple[str]] = (
     "resources",
     "sources",
     "schedules",
+    "generation",
 )

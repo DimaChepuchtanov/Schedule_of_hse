@@ -35,3 +35,12 @@ db.sqlite3-journal
 
 /backend/staticfiles/
 /media/
+/certs/*.crt
+/certs/*.pem
+/certs/*.cer
+
+# Артефакты локальных прогонов моделей
+/solved_schedule*.json
+/gigachat_*.json
+/cursor_*.json
+/generated_schedule*

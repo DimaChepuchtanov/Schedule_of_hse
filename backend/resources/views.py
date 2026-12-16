@@ -5,6 +5,7 @@ from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_POST
 
+from .persist import persist_import
 from .services import DATA_TYPES, build_example_workbook, parse_manual, parse_uploaded_file
 
 
@@ -33,14 +34,29 @@ def data_import(request: HttpRequest) -> JsonResponse:
     else:
         return JsonResponse({"errors": ["Неизвестный источник данных."]}, status=400)
 
+    action = (request.POST.get("action") or "check").strip()
+    if action not in {"check", "save"}:
+        return JsonResponse({"errors": ["Неизвестное действие импорта."]}, status=400)
+
+    if errors:
+        message = "Исправьте ошибки и повторите проверку."
+    elif action == "save":
+        try:
+            persist_import(payload, request.POST.get("data_type", ""))
+        except ValueError as error:
+            return JsonResponse(
+                {"errors": [str(error)], "payload": payload, "valid": False},
+                status=400,
+            )
+        message = "Данные сохранены в базу."
+    else:
+        message = "Данные проверены. Чтобы записать их в базу, нажмите «Загрузить в БД»."
     return JsonResponse(
         {
             "valid": not errors,
             "errors": errors,
             "payload": payload,
-            "message": "Данные успешно проверены."
-            if not errors
-            else "Исправьте ошибки и повторите проверку.",
+            "message": message,
         },
         status=200 if not errors else 400,
     )

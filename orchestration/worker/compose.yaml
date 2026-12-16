@@ -25,6 +25,7 @@ services:
 
     volumes:
       - ../../backend:/app/backend:ro
+      - ../../certs:/app/certs:ro
       - media_data:/app/media
       - type: bind
         source: "../../import_data/schedule_5x_converted.xlsx"
