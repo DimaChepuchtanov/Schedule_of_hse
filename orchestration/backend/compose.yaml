@@ -43,11 +43,11 @@ services:
       - >-
         python manage.py migrate --noinput &&
         python manage.py collectstatic --noinput &&
-        exec gunicorn project_manage.wsgi:application
+        exec gunicorn project_manage.asgi:application
         --bind 0.0.0.0:8000
-        --worker-class gthread
+        --worker-class asgi
         --workers 1
-        --threads 4
+        --websocket-max-message-size 4096
         --access-logfile -
         --error-logfile -
         --reload

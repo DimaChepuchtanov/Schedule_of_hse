@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 import PageLayout from "../shared/layouts/PageLayout.jsx";
 
 const TYPES = {
@@ -137,6 +138,8 @@ function PreviewTable({ title, columns, rows }) {
 }
 
 export default function DataImportPage() {
+  const [params] = useSearchParams();
+  const fromGeneration = params.get("from") === "generation";
   const [authenticated, setAuthenticated] = useState(null);
   const [source, setSource] = useState("xlsx");
   const [fileType, setFileType] = useState("directions");
@@ -201,6 +204,9 @@ export default function DataImportPage() {
 
   return (
     <PageLayout title="Выгрузка исходных данных" description="Загрузите данные и проверьте их перед добавлением в систему.">
+      {authenticated === true && fromGeneration && (
+        <p><Link to="/menu/?section=generate">← К генерации расписания</Link></p>
+      )}
       {authenticated === null && <p className="import-result">Проверяем авторизацию...</p>}
       {authenticated === false && (
         <div className="import-result import-result--error">

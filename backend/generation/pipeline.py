@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 from hashlib import sha256
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from django.core.files.base import ContentFile
 from django.db import transaction
@@ -16,7 +16,7 @@ from .exceptions import GenerationError
 from .export import solver_result_to_editor_xlsx
 from .models import GenerationSettings
 from .parsing import extract_json, normalize_amendment_payload
-from .payload import build_solver_payload
+from .payload import DEFAULT_ACADEMIC_YEAR, DEFAULT_MODULE_NUMBER, build_solver_payload
 from .providers import ChatClient
 from .reference_week import (
     apply_safe_amendments,
@@ -24,6 +24,35 @@ from .reference_week import (
     validate_reference_week_response,
 )
 from .solver import solve_schedule
+
+if TYPE_CHECKING:
+    from sources.models import AcademicModule
+
+PUBLISHED_BASE_REQUIRED = "Опубликуйте базовое расписание модуля, чтобы сгенерировать недельное."
+
+
+def base_schedule_status(module: AcademicModule) -> str:
+    published = (
+        Schedule.objects.filter(module=module, kind=KindChoice.BASE, week_start__isnull=True)
+        .order_by("-is_published")
+        .values_list("is_published", flat=True)
+        .first()
+    )
+    if published is None:
+        return "missing"
+    return "published" if published else "unpublished"
+
+
+def validate_generation_kind(kind: str, week_start: date | None) -> None:
+    if kind not in KindChoice.values:
+        raise GenerationError("Выберите базовый или недельный тип расписания.")
+    if kind == KindChoice.BASE and week_start is not None:
+        raise GenerationError("Для базового расписания выберите только учебный модуль.")
+
+
+def _require_published_base(module: AcademicModule, kind: str) -> None:
+    if kind == KindChoice.WEEKLY and base_schedule_status(module) != "published":
+        raise GenerationError(PUBLISHED_BASE_REQUIRED)
 
 
 def active_model_key() -> str:
@@ -44,15 +73,18 @@ def set_active_model_key(model_key: str) -> str:
 def generate_week_from_database(
     *,
     model_key: str | None = None,
-    module_number: int = 1,
-    academic_year: int = 2025,
+    module_number: int = DEFAULT_MODULE_NUMBER,
+    academic_year: int = DEFAULT_ACADEMIC_YEAR,
     week_start: date | None = None,
+    kind: str = KindChoice.WEEKLY,
 ) -> Schedule:
+    validate_generation_kind(kind, week_start)
     module, payload = build_solver_payload(
         module_number=module_number,
         academic_year=academic_year,
         week_start=week_start,
     )
+    _require_published_base(module, kind)
     solver_result = solve_schedule(payload)
     selected_key = model_key or active_model_key()
     spec = resolve_model(selected_key)
@@ -65,17 +97,16 @@ def generate_week_from_database(
             note = f"{note}; правки {spec.key} не применились ({_short_amend_error(error)})"
     with transaction.atomic():
         module = type(module).objects.select_for_update().get(pk=module.pk)
-        monday = date.fromisoformat(str(payload["week"]["start"]))
-        versions = Schedule.objects.filter(
-            module=module, kind=KindChoice.WEEKLY, week_start=monday
-        )
+        _require_published_base(module, kind)
+        monday = date.fromisoformat(payload["week"]["start"]) if kind == KindChoice.WEEKLY else None
+        versions = Schedule.objects.filter(module=module, kind=kind, week_start=monday)
         last_revision = versions.aggregate(last=Max("revision"))["last"]
         revision = (last_revision or 0) + 1
         xlsx_bytes = solver_result_to_editor_xlsx(
             payload, solver_result, revision=revision, note=note
         )
         schedule = Schedule(
-            kind=KindChoice.WEEKLY,
+            kind=kind,
             week_start=monday,
             module=module,
             revision=revision,

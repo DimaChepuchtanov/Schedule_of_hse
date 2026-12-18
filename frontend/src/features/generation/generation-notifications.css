@@ -1,0 +1,49 @@
+.generation-toasts {
+  position: fixed;
+  z-index: 110;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  gap: .5rem;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+
+.generation-toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .65rem;
+  padding: .85rem;
+  border-radius: .65rem;
+  box-shadow: 0 6px 16px #20383031;
+  background: #245843;
+  color: #fff;
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+
+.generation-toast--failure { background: #8b2f36; }
+.generation-toast a {
+  display: inline-block;
+  margin-top: .25rem;
+  color: inherit;
+  font-size: .875rem;
+  text-underline-offset: .15em;
+}
+
+.generation-toast button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+}
+
+.generation-toast button:hover { background: #ffffff24; }
+.generation-toast :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
