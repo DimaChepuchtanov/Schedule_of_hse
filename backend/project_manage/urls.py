@@ -5,9 +5,9 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
 )
 
+from generation.urls import urlpatterns as generation_urls
 from identity.urls import urlpatterns as identity_urls
 from identity.views import ReactAuthPageView
-from generation.urls import urlpatterns as generation_urls
 from resources.urls import urlpatterns as schedule_data_urls
 from sources.urls import urlpatterns as reference_data_urls
 
@@ -62,7 +62,7 @@ schedule_urls = [
 
 frontend_urls = [
     re_path(
-        r"^(?!(?:api|admin|static|media)(?:/|$)).*$",
+        r"^(?!(?:api|admin|static|media|ws)(?:/|$)).*$",
         ReactAuthPageView.as_view(),
         name="frontend-page",
     ),

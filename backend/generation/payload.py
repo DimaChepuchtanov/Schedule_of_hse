@@ -8,6 +8,9 @@ from sources.models import AcademicModule, Room, TimeSlot
 
 from .exceptions import GenerationError
 
+DEFAULT_MODULE_NUMBER = 1
+DEFAULT_ACADEMIC_YEAR = 2025
+
 ROOM_TYPE_LABELS = {
     "computer": "Компьютерный класс",
     "lector": "Лекционная",
@@ -20,22 +23,34 @@ def module_week_bounds(module: AcademicModule) -> tuple[date, date]:
     return monday, monday + timedelta(days=6)
 
 
-def build_solver_payload(
-    *,
-    module_number: int = 1,
-    academic_year: int = 2025,
-    week_start: date | None = None,
-) -> tuple[AcademicModule, dict[str, Any]]:
+def get_generation_module(module_number: int, academic_year: int) -> AcademicModule:
     module = AcademicModule.objects.get_date_of_module(module_number, academic_year)
     if module is None:
         raise GenerationError(
             f"Не найден учебный модуль {module_number} за {academic_year}/{academic_year + 1}."
         )
-    monday, sunday = module_week_bounds(module)
-    if week_start is not None:
-        if week_start.weekday() != 0:
-            raise GenerationError("week_start должен быть понедельником.")
-        monday, sunday = week_start, week_start + timedelta(days=6)
+    return module
+
+
+def validate_week_start(module: AcademicModule, week_start: date) -> None:
+    if week_start.weekday() != 0:
+        raise GenerationError("Выберите понедельник учебной недели.")
+    first_monday, _ = module_week_bounds(module)
+    if not first_monday <= week_start <= module.ends_on:
+        raise GenerationError("Выберите неделю в пределах учебного модуля.")
+
+
+def build_solver_payload(
+    *,
+    module_number: int = DEFAULT_MODULE_NUMBER,
+    academic_year: int = DEFAULT_ACADEMIC_YEAR,
+    week_start: date | None = None,
+) -> tuple[AcademicModule, dict[str, Any]]:
+    module = get_generation_module(module_number, academic_year)
+    first_monday, _ = module_week_bounds(module)
+    monday = week_start or first_monday
+    validate_week_start(module, monday)
+    sunday = monday + timedelta(days=6)
 
     groups = list(StudyGroup.objects.all())
     plan = list(StudyPlanRow.objects.all())
@@ -73,7 +88,7 @@ def build_solver_payload(
         "week": {
             "start": monday.isoformat(),
             "end": sunday.isoformat(),
-            "number": 1,
+            "number": (monday - first_monday).days // 7 + 1,
         },
         "groups": [
             {
