@@ -194,12 +194,16 @@ export default function DataImportPage() {
     }
   }
 
-  function changeSource(value) {
-    setSource(value);
+  function resetImportFeedback() {
     setErrors([]);
     setMessage("");
     setPreview(emptyPreview);
     setChecked(false);
+  }
+
+  function changeSource(value) {
+    setSource(value);
+    resetImportFeedback();
   }
 
   return (
@@ -224,18 +228,18 @@ export default function DataImportPage() {
         {source === "xlsx" ? (
           <div className="data-import__file">
             <label htmlFor="file-type">Тип файла</label>
-            <select id="file-type" value={fileType} onChange={(event) => { setFileType(event.target.value); setManualTab(Object.keys(TYPES[event.target.value].tabs)[0]); setChecked(false); setPreview(emptyPreview); setMessage(""); }}>
+            <select id="file-type" value={fileType} onChange={(event) => { setFileType(event.target.value); setManualTab(Object.keys(TYPES[event.target.value].tabs)[0]); resetImportFeedback(); }}>
               {Object.entries(TYPES).map(([key, value]) => <option key={key} value={key}>{value.title}</option>)}
             </select>
             <label htmlFor="import-file">Файл .xlsx</label>
-            <input id="import-file" type="file" accept=".xlsx" onChange={(event) => { setFile(event.target.files[0] || null); setChecked(false); setPreview(emptyPreview); setMessage(""); }} />
+            <input id="import-file" type="file" accept=".xlsx" onChange={(event) => { setFile(event.target.files[0] || null); resetImportFeedback(); }} />
             <p>{fileType === "directions" ? "Листы: «Группы» и «Учебный план»." : "Лист: «Нагрузка»."} Заголовки проверяются строго. Пример скачивается как «{definition.title}.xlsx»: обязательные столбцы зелёные, необязательные жёлтые, у каждого есть примечание.</p>
             <a className="page-button" href={`/api/data-import/examples/${fileType}/`}>Скачать пример: {definition.title}</a>
           </div>
         ) : (
           <div className="data-import__manual">
             <label htmlFor="manual-file-type">Тип файла</label>
-            <select id="manual-file-type" value={fileType} onChange={(event) => { setFileType(event.target.value); setManualTab(Object.keys(TYPES[event.target.value].tabs)[0]); setChecked(false); setPreview(emptyPreview); setMessage(""); }}>
+            <select id="manual-file-type" value={fileType} onChange={(event) => { setFileType(event.target.value); setManualTab(Object.keys(TYPES[event.target.value].tabs)[0]); resetImportFeedback(); }}>
               {Object.entries(TYPES).map(([key, value]) => <option key={key} value={key}>{value.title}</option>)}
             </select>
             <div className="data-import__tabs data-import__tabs--inner">
