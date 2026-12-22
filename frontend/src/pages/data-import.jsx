@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 import PageLayout from "../shared/layouts/PageLayout.jsx";
 
 const TYPES = {
@@ -37,7 +38,7 @@ const HINTS = {
   "Преподаватель": "Фамилия, имя и отчество, без цифр.",
   "Лекции, часы": "Целое число часов лекций, без букв. Ноль допустим.",
   "Семинары, часы": "Целое число часов семинаров, без букв. Ноль допустим.",
-  "Ограничения": "Пример значения: «Понедельник».",
+  "Ограничения": "Пример значения: «Только понедельник» или «Компьютерный класс».",
 };
 
 function fieldHint(column, required) {
@@ -54,6 +55,19 @@ const initialRows = Object.fromEntries(
     ]),
   ),
 );
+
+function buildImportForm(source, fileType, file, rows, action) {
+  const formData = new FormData();
+  formData.set("source", source);
+  formData.set("data_type", fileType);
+  formData.set("action", action);
+  if (source === "xlsx") {
+    if (file) formData.set("file", file);
+  } else {
+    formData.set("rows", JSON.stringify(rows));
+  }
+  return formData;
+}
 
 async function validateImport(formData) {
   const csrf = await fetch("/api/csrf/", { credentials: "include", cache: "no-store" });
@@ -124,6 +138,8 @@ function PreviewTable({ title, columns, rows }) {
 }
 
 export default function DataImportPage() {
+  const [params] = useSearchParams();
+  const fromGeneration = params.get("from") === "generation";
   const [authenticated, setAuthenticated] = useState(null);
   const [source, setSource] = useState("xlsx");
   const [fileType, setFileType] = useState("directions");
@@ -133,7 +149,8 @@ export default function DataImportPage() {
   const [preview, setPreview] = useState(emptyPreview);
   const [errors, setErrors] = useState([]);
   const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState("");
+  const [checked, setChecked] = useState(false);
 
   const definition = TYPES[fileType];
   const manualTabs = Object.entries(definition.tabs);
@@ -154,42 +171,46 @@ export default function DataImportPage() {
     return () => { active = false; };
   }, []);
 
-  async function submit(event) {
-    event.preventDefault();
-    setBusy(true);
+  async function runImport(action) {
+    setBusy(action);
     setErrors([]);
     setMessage("");
-    const formData = new FormData();
-    formData.set("source", source);
-    if (source === "xlsx") {
-      formData.set("data_type", fileType);
-      if (file) formData.set("file", file);
-    } else {
-      formData.set("data_type", fileType);
-      formData.set("rows", JSON.stringify(rows));
-    }
     try {
-      const data = await validateImport(formData);
+      const data = await validateImport(buildImportForm(source, fileType, file, rows, action));
+      const nextErrors = data.errors || [];
       setPreview(data.payload || emptyPreview);
-      setErrors(data.errors || []);
+      setErrors(nextErrors);
       setMessage(data.message || "");
+      setChecked(action === "check" && data.valid === true && nextErrors.length === 0);
+      if (action === "save" && data.valid === true && nextErrors.length === 0) {
+        setChecked(false);
+      }
     } catch (error) {
       setErrors([error.message]);
       setPreview(emptyPreview);
+      setChecked(false);
     } finally {
-      setBusy(false);
+      setBusy("");
     }
+  }
+
+  function resetImportFeedback() {
+    setErrors([]);
+    setMessage("");
+    setPreview(emptyPreview);
+    setChecked(false);
   }
 
   function changeSource(value) {
     setSource(value);
-    setErrors([]);
-    setMessage("");
-    setPreview(emptyPreview);
+    resetImportFeedback();
   }
 
   return (
     <PageLayout title="Выгрузка исходных данных" description="Загрузите данные и проверьте их перед добавлением в систему.">
+      {authenticated === true && fromGeneration && (
+        <p><Link to="/menu/?section=generate">← К генерации расписания</Link></p>
+      )}
       {authenticated === null && <p className="import-result">Проверяем авторизацию...</p>}
       {authenticated === false && (
         <div className="import-result import-result--error">
@@ -199,7 +220,7 @@ export default function DataImportPage() {
         </div>
       )}
       {authenticated === true && (
-      <form className="data-import" onSubmit={submit}>
+      <form className="data-import" onSubmit={(event) => { event.preventDefault(); runImport("check"); }}>
         <div className="data-import__tabs">
           <button type="button" className={source === "xlsx" ? "is-active" : ""} onClick={() => changeSource("xlsx")}>Excel-файл</button>
           <button type="button" className={source === "manual" ? "is-active" : ""} onClick={() => changeSource("manual")}>Ручной ввод</button>
@@ -207,18 +228,18 @@ export default function DataImportPage() {
         {source === "xlsx" ? (
           <div className="data-import__file">
             <label htmlFor="file-type">Тип файла</label>
-            <select id="file-type" value={fileType} onChange={(event) => { setFileType(event.target.value); setManualTab(Object.keys(TYPES[event.target.value].tabs)[0]); }}>
+            <select id="file-type" value={fileType} onChange={(event) => { setFileType(event.target.value); setManualTab(Object.keys(TYPES[event.target.value].tabs)[0]); resetImportFeedback(); }}>
               {Object.entries(TYPES).map(([key, value]) => <option key={key} value={key}>{value.title}</option>)}
             </select>
             <label htmlFor="import-file">Файл .xlsx</label>
-            <input id="import-file" type="file" accept=".xlsx" onChange={(event) => setFile(event.target.files[0] || null)} />
+            <input id="import-file" type="file" accept=".xlsx" onChange={(event) => { setFile(event.target.files[0] || null); resetImportFeedback(); }} />
             <p>{fileType === "directions" ? "Листы: «Группы» и «Учебный план»." : "Лист: «Нагрузка»."} Заголовки проверяются строго. Пример скачивается как «{definition.title}.xlsx»: обязательные столбцы зелёные, необязательные жёлтые, у каждого есть примечание.</p>
             <a className="page-button" href={`/api/data-import/examples/${fileType}/`}>Скачать пример: {definition.title}</a>
           </div>
         ) : (
           <div className="data-import__manual">
             <label htmlFor="manual-file-type">Тип файла</label>
-            <select id="manual-file-type" value={fileType} onChange={(event) => { setFileType(event.target.value); setManualTab(Object.keys(TYPES[event.target.value].tabs)[0]); }}>
+            <select id="manual-file-type" value={fileType} onChange={(event) => { setFileType(event.target.value); setManualTab(Object.keys(TYPES[event.target.value].tabs)[0]); resetImportFeedback(); }}>
               {Object.entries(TYPES).map(([key, value]) => <option key={key} value={key}>{value.title}</option>)}
             </select>
             <div className="data-import__tabs data-import__tabs--inner">
@@ -226,11 +247,23 @@ export default function DataImportPage() {
             </div>
             <fieldset>
               <legend>{manualTabs.find(([key]) => key === manualTab)?.[0] === "groups" ? "Группы" : manualTab === "study_plan" ? "Учебный план" : "Нагрузка"}</legend>
-              <EditableTable columns={definition.tabs[manualTab]} required={REQUIRED[manualTab]} rows={rows[manualTab]} onChange={(value) => setRows({ ...rows, [manualTab]: value })} />
+              <EditableTable columns={definition.tabs[manualTab]} required={REQUIRED[manualTab]} rows={rows[manualTab]} onChange={(value) => { setRows({ ...rows, [manualTab]: value }); setChecked(false); }} />
             </fieldset>
           </div>
         )}
-        <button className="page-button" type="submit" disabled={busy}>{busy ? "Проверяем..." : "Проверить и показать"}</button>
+        <div className="data-import__actions">
+          <button className="page-button page-button--secondary" type="submit" disabled={Boolean(busy)}>
+            {busy === "check" ? "Проверяем..." : "Проверить"}
+          </button>
+          <button
+            className="page-button"
+            type="button"
+            disabled={Boolean(busy) || !checked}
+            onClick={() => runImport("save")}
+          >
+            {busy === "save" ? "Загружаем..." : "Загрузить в БД"}
+          </button>
+        </div>
       </form>
       )}
       {errors.length > 0 && <div className="import-result import-result--error"><h2>Проверка не пройдена</h2><ul>{errors.map((error) => <li key={error}>{error}</li>)}</ul></div>}

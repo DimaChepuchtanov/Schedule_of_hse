@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import PageErrorBoundary from "./app/PageErrorBoundary.jsx";
 import PageLoading from "./app/PageLoading.jsx";
 import { pageRoutes } from "./app/routes.jsx";
+import GenerationNotifications from "./features/generation/GenerationNotifications.jsx";
 
 function RoutedPages() {
   const location = useLocation();
@@ -22,7 +23,9 @@ function RoutedPages() {
 export default function App() {
   return (
     <BrowserRouter>
-      <RoutedPages />
+      <GenerationNotifications>
+        <RoutedPages />
+      </GenerationNotifications>
     </BrowserRouter>
   );
 }
